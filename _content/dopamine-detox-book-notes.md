@@ -34,6 +34,9 @@ That is exactly how I stumbled upon **Dopamine Detox** by **Thibaut Meurisse**. 
 
 It was my **second book of the year**, and because it's crisp and concise, I decided to sit down and finish the entire thing in about **24 hours** (a personal record 😎!). Still, a book doesn't need to be 500 pages to hit a nerve—sometimes a short, direct mirror is far more uncomfortable than a dense textbook.
 
+![An unplugged morning reading desk in warm sunlight with a face-down phone, yellow paperback book, notebook, and copper water glass](/dopamine-detox/unplugged-reading-desk.jpg)
+*Swapping constant pings for an unplugged desk, a physical paperback, and room to think.*
+
 ---
 
 ## Part 1: Why Hard Tasks Feel Impossible Today 🧠
@@ -92,6 +95,9 @@ Wait… what?
 Coming from an Army family and someone who trains consistently through calisthenics, running, and football, I personally look at exercise completely differently:
 - **Cheap dopamine** (scrolling reels, binge-watching, junk content) *steals* your agency. You feel drained afterward and have nothing to show for it.
 - **Active physical training** (push-ups, pull-ups, a 5 km run, or tactical football drills) *restores* focus. You earn the clarity through effort and discomfort.
+
+![Split editorial illustration contrasting passive phone feed distractions on the left with earned physical discipline, kettlebell, running track, and deep reading on the right](/dopamine-detox/cheap-vs-earned-dopamine.jpg)
+*Passive overstimulation drains willpower; physical discipline and deep reading rebuild it.*
 
 In my own life—and even in the discipline app I built (**Kuchh Bhii**)—a morning workout isn't a distraction from focus; it's the **foundation** of focus. Restricting yourself to light stretching during a detox left me wondering why Thibaut didn't draw a sharper line between **passive stimulation** and **earned physical effort**. That distinction could have been explained far better.
 
