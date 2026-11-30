@@ -36,6 +36,27 @@ const CORE_EXPERTISE = [
   { label: "Productivity", weight: "sm", tone: "violet", tilt: "right" },
 ];
 
+const DEFAULT_FALLBACK_TOPICS = [
+  "Civilization",
+  "Book",
+  "Experience",
+  "Personal",
+  "Vedic Studies",
+  "Business",
+  "Lifestyle",
+];
+
+function buildGitHubHeaders(accept = "application/vnd.github+json") {
+  const headers = {
+    Accept: accept,
+    "User-Agent": "SughoshBlog-PortfolioSync",
+  };
+  if (process.env.GITHUB_TOKEN) {
+    headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
+  }
+  return headers;
+}
+
 async function fetchAllRepos(username) {
   const perPage = 100;
   let page = 1;
@@ -44,12 +65,7 @@ async function fetchAllRepos(username) {
   while (true) {
     const response = await fetch(
       `https://api.github.com/users/${username}/repos?per_page=${perPage}&page=${page}&sort=updated&direction=desc`,
-      {
-        headers: {
-          Accept: "application/vnd.github+json",
-          "User-Agent": "SughoshBlog-PortfolioSync",
-        },
-      }
+      { headers: buildGitHubHeaders() }
     );
 
     if (!response.ok) {
@@ -76,12 +92,7 @@ async function fetchRepoReadmeSnippet(username, repoName) {
   try {
     const response = await fetch(
       `https://api.github.com/repos/${username}/${repoName}/readme`,
-      {
-        headers: {
-          Accept: "application/vnd.github.raw+json",
-          "User-Agent": "SughoshBlog-PortfolioSync",
-        },
-      }
+      { headers: buildGitHubHeaders("application/vnd.github.raw+json") }
     );
     if (!response.ok) return "";
     const raw = await response.text();
@@ -112,12 +123,7 @@ async function fetchRecentPushStats(username) {
   while (page <= maxPages) {
     const response = await fetch(
       `https://api.github.com/users/${username}/events/public?per_page=${perPage}&page=${page}`,
-      {
-        headers: {
-          Accept: "application/vnd.github+json",
-          "User-Agent": "SughoshBlog-PortfolioSync",
-        },
-      }
+      { headers: buildGitHubHeaders() }
     );
     if (!response.ok) break;
     const events = await response.json();
@@ -148,7 +154,16 @@ async function fetchRecentPushStats(username) {
 }
 
 export const getStaticProps = async () => {
-  const allTopics = getProminentTopics();
+  let allTopics = DEFAULT_FALLBACK_TOPICS;
+  try {
+    const loadedTopics = getProminentTopics();
+    if (Array.isArray(loadedTopics) && loadedTopics.length > 0) {
+      allTopics = loadedTopics;
+    }
+  } catch (_) {
+    // In Vercel ISR lambdas with outputFileTracing: false, _content/ is not bundled on disk
+  }
+
   let repositories = [];
   let portfolioSyncError = null;
   let activityStats = {
