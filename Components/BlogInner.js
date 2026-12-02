@@ -530,37 +530,35 @@ function BlogInner({ data, content, headings, readTime, allBlogs, postId }) {
       );
     },
     table: (props) => (
-      <div className="overflow-x-auto my-6" style={{ maxWidth: '100%' }}>
-        <table className="min-w-full border-collapse border border-gray-300 dark:border-gray-700" {...props} />
+      <div className="overflow-x-auto my-7 rounded-2xl border border-[#E0DDD9] dark:border-[#3D3A36] bg-white dark:bg-[#2C2A27] shadow-sm" style={{ maxWidth: '100%' }}>
+        <table className="min-w-full border-collapse text-sm sm:text-base m-0" {...props} />
       </div>
     ),
     thead: (props) => (
-      <thead className="bg-gray-100 dark:bg-gray-800" {...props} />
+      <thead className="bg-[#FAF8F6] dark:bg-[#201E1C] border-b border-[#E0DDD9] dark:border-[#3D3A36]" {...props} />
     ),
     tbody: (props) => (
-      <tbody {...props} />
+      <tbody className="divide-y divide-[#E0DDD9]/70 dark:divide-[#3D3A36]/70" {...props} />
     ),
     tr: (props) => (
-      <tr className="border-b border-gray-200 dark:border-gray-700" {...props} />
+      <tr className="hover:bg-[#FAF8F6]/60 dark:hover:bg-[#201E1C]/40 transition-colors" {...props} />
     ),
     th: (props) => {
-      // Default to center alignment for numeric columns, left for text
       const { children, ...rest } = props;
       const isNumeric = typeof children === 'string' && /^[≈<>−+\d\s\.]+$/.test(String(children).trim());
       const alignClass = isNumeric ? 'text-center' : 'text-left';
       return (
-        <th className={`px-4 py-2 ${alignClass} font-semibold border border-gray-300 dark:border-gray-700`} {...rest}>
+        <th className={`px-4 py-3 ${alignClass} font-semibold text-xs sm:text-sm uppercase tracking-wider text-[#161513] dark:text-[#F5F4F2]`} {...rest}>
           {children}
         </th>
       );
     },
     td: (props) => {
-      // Default to center alignment for numeric columns, left for text
       const { children, ...rest } = props;
       const isNumeric = typeof children === 'string' && /^[≈<>−+\d\s\.]+$/.test(String(children).trim());
       const alignClass = isNumeric ? 'text-center' : 'text-left';
       return (
-        <td className={`px-4 py-2 ${alignClass} border border-gray-300 dark:border-gray-700`} {...rest}>
+        <td className={`px-4 py-3 ${alignClass} align-top text-[#352f25] dark:text-[#EAE5DF] leading-relaxed`} {...rest}>
           {children}
         </td>
       );
@@ -569,7 +567,7 @@ function BlogInner({ data, content, headings, readTime, allBlogs, postId }) {
   const isOffShelf = data && !isProminentShelf({ data });
 
   return (
-    <div className="max-w-4xl mx-auto w-full overflow-x-hidden pb-20 md:pb-0">
+    <div className="max-w-4xl mx-auto w-full pb-8 md:pb-0" style={{ overflowX: "clip" }}>
       {isOffShelf && (
         <p className="mb-8 text-sm text-[#5e5645] dark:text-[#B8B4B0] border border-[#E0DDD9] dark:border-[#3D3A36] rounded-xl px-4 py-3 bg-[#faf8f6] dark:bg-[#2C2A27]">
           This piece is in the{" "}

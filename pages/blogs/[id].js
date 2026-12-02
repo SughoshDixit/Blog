@@ -13,6 +13,7 @@ import BlogInner from "../../Components/BlogInner";
 import BlogShare from "../../Components/BlogShare";
 import { remarkHeadingId } from "remark-custom-heading-id";
 import { getHeadings } from "../../Lib/GetHeadings";
+import { convertPipeTablesToHtml } from "../../Lib/markdownTables";
 import ReadingProgress from "../../Components/ReadingProgress";
 import ReadingProgressSync from "../../Components/ReadingProgressSync";
 import RelatedPosts from "../../Components/RelatedPosts";
@@ -60,7 +61,8 @@ export const getStaticProps = async (context) => {
 
   const { data, content } = page;
   const readTime = readingTime(content).text;
-  const mdxSource = await serialize(content, {
+  const preparedContent = convertPipeTablesToHtml(content);
+  const mdxSource = await serialize(preparedContent, {
     scope: data,
     mdxOptions: {
       remarkPlugins: [remarkHeadingId],

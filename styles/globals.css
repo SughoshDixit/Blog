@@ -178,6 +178,80 @@ body {
   color: #F5F4F2 !important;
 }
 
+/* Editorial Redwood tables inside articles */
+.article-content table {
+  width: 100%;
+  margin: 1.75rem 0;
+  border-collapse: collapse;
+  font-family: 'DM Sans', system-ui, sans-serif;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  border: 1px solid #E0DDD9;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  background-color: #FFFFFF;
+}
+
+.article-content thead {
+  background-color: #FAF8F6;
+  border-bottom: 2px solid #E0DDD9;
+}
+
+.article-content th {
+  padding: 0.85rem 1rem;
+  text-align: left;
+  font-weight: 700;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #161513 !important;
+  border: 1px solid #E0DDD9;
+}
+
+.article-content td {
+  padding: 0.85rem 1rem;
+  text-align: left;
+  vertical-align: top;
+  color: #352F25 !important;
+  border: 1px solid #E0DDD9;
+}
+
+.article-content tbody tr:nth-child(even) {
+  background-color: rgba(250, 248, 246, 0.7);
+}
+
+.dark .article-content tbody tr:nth-child(even) {
+  background-color: rgba(32, 30, 28, 0.45);
+}
+
+.dark .article-content table {
+  background-color: #2C2A27;
+  border-color: #3D3A36;
+}
+
+.dark .article-content thead {
+  background-color: #201E1C;
+  border-bottom-color: #3D3A36;
+}
+
+.dark .article-content th {
+  color: #F5F4F2 !important;
+  border-color: #3D3A36;
+}
+
+.dark .article-content td {
+  color: #EAE5DF !important;
+  border-color: #3D3A36;
+}
+
+@media (max-width: 640px) {
+  .article-content table {
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
 /* Ensure images in article content maintain aspect ratio */
 .article-content img {
   max-width: 100% !important;

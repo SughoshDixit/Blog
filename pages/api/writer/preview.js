@@ -1,4 +1,5 @@
 import { serialize } from "next-mdx-remote/serialize";
+import { convertPipeTablesToHtml } from "../../../Lib/markdownTables";
 
 export default async function handler(req, res) {
   if (req.method !== "POST") {
@@ -12,7 +13,7 @@ export default async function handler(req, res) {
   }
 
   try {
-    const serialized = await serialize(content, {
+    const serialized = await serialize(convertPipeTablesToHtml(content), {
       mdxOptions: {
         remarkPlugins: [],
         rehypePlugins: [],

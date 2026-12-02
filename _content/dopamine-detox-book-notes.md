@@ -64,11 +64,32 @@ It follows a clean, practical progression:
 - Next, it defines what a **dopamine detox** actually means in practical terms (lowering external stimulation so normal, meaningful work becomes rewarding again).
 - Finally, it outlines **three concrete ways** to execute a detox depending on how aggressive you want to be:
 
-| Detox Format | What It Looks Like | Best For |
-|---|---|---|
-| **Full 48-Hour Reset** | Cutting out all high-stimulation digital inputs (phone, internet, social media, junk entertainment) for a full weekend | Breaking out of deep burnout or chronic scrolling loops |
-| **24-Hour Mini-Detox** | One full day completely unplugged from screens and feeds, spent walking, journaling, and sitting with your thoughts | Resetting your baseline before a heavy work week |
-| **Partial / Daily Rules** | Cutting out one or two major time-sinks (for instance, no phone in the first hour of the morning or after 9 PM) | Building sustainable, long-term daily discipline |
+<table>
+  <thead>
+    <tr>
+      <th>Detox Format</th>
+      <th>What It Looks Like</th>
+      <th>Best For</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Full 48-Hour Reset</strong></td>
+      <td>Cutting out all high-stimulation digital inputs (phone, internet, social media, junk entertainment) for a full weekend</td>
+      <td>Breaking out of deep burnout or chronic scrolling loops</td>
+    </tr>
+    <tr>
+      <td><strong>24-Hour Mini-Detox</strong></td>
+      <td>One full day completely unplugged from screens and feeds, spent walking, journaling, and sitting with your thoughts</td>
+      <td>Resetting your baseline before a heavy work week</td>
+    </tr>
+    <tr>
+      <td><strong>Partial / Daily Rules</strong></td>
+      <td>Cutting out one or two major time-sinks (for instance, no phone in the first hour of the morning or after 9 PM)</td>
+      <td>Building sustainable, long-term daily discipline</td>
+    </tr>
+  </tbody>
+</table>
 
 Another detail I liked: **each chapter ends with actionable prompts and space to write down your own customized steps**. Instead of passively nodding along and forgetting the book a week later, you're forced to write out *your* triggers, *your* replacement habits, and *your* rules.
 
