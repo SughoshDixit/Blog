@@ -17,9 +17,7 @@ import {
   SITE_OG_IMAGE_HEIGHT,
   SITE_OG_IMAGE_ALT,
 } from "../Lib/siteConfig";
-import TechPodcastsShelf from "../Components/TechPodcastsShelf";
-import FootballShelf from "../Components/FootballShelf";
-import DataScienceYouTubeShelf from "../Components/DataScienceYouTubeShelf";
+import MediaShelfHub from "../Components/MediaShelfHub";
 import BlogPlaylists from "../Components/BlogPlaylists";
 import { FEATURED_FEED_TITLES, FEATURED_FEED_SLUGS } from "../Lib/homeCuration";
 import HeroLottieAccent from "../Components/HeroLottieAccent";
@@ -650,11 +648,9 @@ export default function Home({ blogs, topics }) {
                   style={{ margin: '24px auto', maxWidth: '728px' }}
                 />
 
-                {/* Curated Topic Playlists & Video/Podcast Shelves */}
+                {/* Curated Topic Playlists & Unified Video/Podcast Media Hub */}
                 <BlogPlaylists blogs={shelfBlogs} featuredSlugs={FEATURED_FEED_SLUGS} />
-                <DataScienceYouTubeShelf />
-                <FootballShelf />
-                <TechPodcastsShelf />
+                <MediaShelfHub />
               </div>
 
               <aside className="space-y-10 min-w-0">
