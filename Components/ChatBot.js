@@ -232,16 +232,20 @@ export default function ChatBot() {
     }
   }, [handleSend]);
 
+  const isArticlePage = router?.pathname?.startsWith("/blogs/");
+
   return (
     <>
       {/* Floating button */}
       {!open && (
         <button
           onClick={handleOpen}
-          className="fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full bg-[#C74634] text-white shadow-lg shadow-[#C74634]/30 hover:shadow-[#C74634]/50 hover:scale-110 transition-all duration-300 flex items-center justify-center"
+          className={`fixed right-3 md:right-6 z-40 w-12 h-12 md:w-14 md:h-14 rounded-full bg-[#C74634] text-white shadow-lg shadow-[#C74634]/30 hover:shadow-[#C74634]/50 hover:scale-110 transition-all duration-300 flex items-center justify-center ${
+            isArticlePage ? "bottom-16 md:bottom-6" : "bottom-5 md:bottom-6"
+          }`}
           aria-label="Open chat"
         >
-          <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg className="w-5 h-5 md:w-6 md:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
           </svg>
         </button>
@@ -249,7 +253,7 @@ export default function ChatBot() {
 
       {/* Chat panel */}
       {open && (
-        <div className="fixed bottom-6 right-6 z-50 w-[380px] max-w-[calc(100vw-2rem)] h-[520px] max-h-[calc(100vh-3rem)] rounded-2xl border border-[#E0DDD9] dark:border-[#3D3A36] bg-white dark:bg-[#2C2A27] shadow-2xl flex flex-col overflow-hidden">
+        <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-[60] w-[380px] max-w-[calc(100vw-2rem)] h-[520px] max-h-[calc(100vh-3rem)] rounded-2xl border border-[#E0DDD9] dark:border-[#3D3A36] bg-white dark:bg-[#2C2A27] shadow-2xl flex flex-col overflow-hidden">
           {/* Header */}
           <div className="flex items-center justify-between px-5 py-4 border-b border-[#E0DDD9] dark:border-[#3D3A36] bg-[#FAF8F6] dark:bg-[#201E1C]">
             <div className="flex items-center gap-3">

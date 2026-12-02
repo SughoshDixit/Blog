@@ -7,9 +7,9 @@ Tags: BookNotes DopamineDetox Focus SelfDiscipline Productivity Habits DeepWork
 Topic: Book
 Abstract: "I bought Thibaut Meurisse's Dopamine Detox at Sapna Book House in Bengaluru and finished it in 24 hours. Here is an honest, elaborate breakdown of its core ideas, why it's basically a masked digital detox, and where I respectfully disagree with its take on exercise."
 HeaderImage: "/header images/dopamine-detox.png"
-isPublished: false
-prominentShelf: false
-unlisted: true
+isPublished: true
+prominentShelf: true
+unlisted: false
 ---
 
 ### TL;DR
@@ -26,20 +26,20 @@ unlisted: true
 
 ---
 
-## How I Ended Up Buying It at Sapna Book House 📚
+## How I Ended Up Buying It at Sapna Book House 
 
 For a stationery and bookstore freak like me, **Sapna Book House** in Bengaluru is practically a dreamland. You walk in thinking you'll browse for ten minutes, and before you know it you're holding notebooks, pens, and a stack of books you hadn't planned on buying.
 
 That is exactly how I stumbled upon **Dopamine Detox** by **Thibaut Meurisse**. The bright yellow cover, the dopamine molecule graphic, and the bold subtitle (*"A Simple Guide to Eliminate Distractions and Train Your Brain to Do Hard Things"*) immediately caught my attention—and before I left the aisle, it was in my basket.
 
-It was my **second book of the year**, and because it's crisp and concise, I decided to sit down and finish the entire thing in about **24 hours** (a personal record 😎!). Still, a book doesn't need to be 500 pages to hit a nerve—sometimes a short, direct mirror is far more uncomfortable than a dense textbook.
+This was my **second book of the year**, and because it's crisp and concise, I decided to sit down and finish the entire thing in about **24 hours** (a personal record 😎!). Still, a book doesn't need to be 500 pages to hit a nerve—sometimes a short, direct mirror is far more uncomfortable than a dense textbook.
 
 ![An unplugged morning reading desk in warm sunlight with a face-down phone, yellow paperback book, notebook, and copper water glass](/dopamine-detox/unplugged-reading-desk.jpg)
 *Swapping constant pings for an unplugged desk, a physical paperback, and room to think.*
 
 ---
 
-## Part 1: Why Hard Tasks Feel Impossible Today 🧠
+## Part 1: Why Hard Tasks Feel Impossible Today
 
 Let's be honest with ourselves. Remember that New Year's resolution of wanting to build six-pack abs—the one that has somehow remained a *"work in progress"* for the last 10 years? 😅
 
@@ -55,7 +55,7 @@ If you've ever opened your laptop to build something important and somehow lost 
 
 ---
 
-## Part 2: Beyond Just *Gyaan* — The 3 Ways to Detox ⚙️
+## Part 2: Beyond Just *Gyaan* — The 3 Ways to Detox 
 
 What I appreciated about *Dopamine Detox* is that it doesn't just dump theoretical knowledge (*Gyaan* 😅) about brain chemistry and leave you hanging.
 
@@ -76,7 +76,7 @@ The ultimate promise is straightforward: regain your ability to concentrate, wil
 
 ---
 
-## Part 3: Where I Think the Book Falls Short 🤔
+## Part 3: Where I Think the Book Falls Short 
 
 As much as I enjoyed reading it in a single stretch, I want to give an honest critique—because blindly praising every self-help book helps nobody.
 
@@ -85,7 +85,7 @@ Strip away the buzzword *"dopamine"* from the title, and a huge portion of the b
 
 Don't get me wrong—that advice works! Stepping away from the internet genuinely makes you feel fresher, stronger, and sharper. Still, I felt the book could have gone much deeper into **specific day-to-day do's and don'ts** during a detox—especially for working professionals whose jobs literally require sitting in front of a screen for 8–9 hours a day.
 
-### 2. The Exercise Paradox (Where I Disagree!) 🏃‍♂️
+### 2. The Exercise Paradox (Where I Disagree!) 
 This was my biggest surprise while reading.
 
 While the book emphasizes staying away from screens and social media, it also discusses **exercise as a potential source of addictive dopamine highs**—and recommends doing **only stretching exercises** during a detox!
@@ -103,7 +103,7 @@ In my own life—and even in the discipline app I built (**Kuchh Bhii**)—a mor
 
 ---
 
-## Part 4: My Takeaway Playbook for Builders & Athletes 🛠️
+## Part 4: My Takeaway Playbook for Builders & Athletes 
 
 If you pick up *Dopamine Detox*—and I still think it's a solid weekend read if you want to level up—here is how I'd adapt its framework for real life:
 
@@ -114,7 +114,7 @@ If you pick up *Dopamine Detox*—and I still think it's a solid weekend read if
 
 ---
 
-## Closing Thoughts ✨
+## Closing Thoughts 
 
 *Dopamine Detox* isn't going to rewrite neuroscience, and you don't need to follow every rule blindly (especially the "stretching only" rule if working out is what keeps you sane!).
 

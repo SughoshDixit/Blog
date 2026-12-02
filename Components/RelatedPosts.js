@@ -61,14 +61,14 @@ function RelatedPosts({ currentPost, allBlogs, maxPosts = 3 }) {
   }
 
   return (
-    <div className="mt-16 pt-8 border-t border-gray-200 dark:border-gray-700">
+    <section id="related-posts" className="mt-16 pt-8 border-t border-gray-200 dark:border-gray-700 scroll-mt-24">
       <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-6" style={{ fontFamily: "Charter, Georgia, serif" }}>
         Related Posts
       </h2>
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {relatedPosts.map((post) => {
           const slug = generateSlug(post.data.Title);
-          const headerImage = post.data?.HeaderImage || "https://miro.medium.com/v2/resize:fit:640/1*9dZCMV2XpN7dBDEHMyC-qA.png";
+          const headerImage = post.data?.HeaderImage || "/og/social-share.jpg";
           
           return (
             <Link href={`/blogs/${slug}`} key={slug}>
@@ -119,7 +119,7 @@ function RelatedPosts({ currentPost, allBlogs, maxPosts = 3 }) {
           );
         })}
       </div>
-    </div>
+    </section>
   );
 }
 

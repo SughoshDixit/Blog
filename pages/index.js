@@ -164,18 +164,19 @@ export default function Home({ blogs, topics }) {
 
   const [currentFeaturedIndex, setCurrentFeaturedIndex] = useState(0);
   const [isFeaturedFading, setIsFeaturedFading] = useState(false);
+  const [isCarouselPaused, setIsCarouselPaused] = useState(false);
 
   useEffect(() => {
-    if (!featuredFeedPosts || featuredFeedPosts.length <= 1) return;
+    if (!featuredFeedPosts || featuredFeedPosts.length <= 1 || isCarouselPaused) return;
     const interval = setInterval(() => {
       setIsFeaturedFading(true);
       setTimeout(() => {
         setCurrentFeaturedIndex((prev) => (prev + 1) % featuredFeedPosts.length);
         setIsFeaturedFading(false);
-      }, 500);
+      }, 400);
     }, 7000); // Cycle every 7 seconds
     return () => clearInterval(interval);
-  }, [featuredFeedPosts]);
+  }, [featuredFeedPosts, isCarouselPaused]);
 
   const currentFeaturedPost =
     featuredFeedPosts.length > 0
@@ -205,7 +206,7 @@ export default function Home({ blogs, topics }) {
     if (header && header.trim().length > 0) {
       return header;
     }
-    return "https://miro.medium.com/v2/resize:fit:640/1*9dZCMV2XpN7dBDEHMyC-qA.png";
+    return "/og/social-share.jpg";
   };
 
 
@@ -369,65 +370,66 @@ export default function Home({ blogs, topics }) {
           >
 
             <div className="relative max-w-7xl mx-auto px-4 md:px-8">
-              <div className="grid gap-12 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] items-center py-20">
+              <div className="grid gap-10 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] items-center py-14 md:py-20">
                 <div className="text-center md:text-left flex flex-col items-center md:items-start">
-                  <p className="text-sm font-medium uppercase tracking-widest text-[#B8E0D8]/70 mb-4">
-                    Data Science &middot; Football &middot; Personal Essays &middot; Ideas
+                  <p className="text-sm font-medium uppercase tracking-widest text-[#F5E4D3]/85 mb-4">
+                    Data Science &middot; Books &middot; Civilization &middot; Football
                   </p>
                   <h1
                     className="text-4xl md:text-5xl lg:text-[56px] font-semibold leading-[1.15] text-white mb-6 text-center md:text-left"
-                    style={{ fontFamily: "Charter, Georgia, serif" }}
+                    style={{ fontFamily: "Charter, Georgia, serif", color: "#FFFFFF" }}
                   >
                     Hey, <span className="text-[#F5E4D3]">Sughosh</span> here..
                   </h1>
-                  <p className="text-lg md:text-xl text-[#B8E0D8] max-w-xl leading-relaxed mb-10 text-center md:text-left">
+                  <p className="text-lg md:text-xl text-[#FAF8F6]/90 max-w-xl leading-relaxed mb-9 text-center md:text-left">
                     Senior Data Scientist at Oracle. Small minds discuss people; strong minds discuss ideas.
                   </p>
                   <div className="flex flex-wrap justify-center md:justify-start gap-4">
                     <a
                       href="#latest-posts"
-                      className="rw-btn-primary inline-flex items-center justify-center px-8 py-3 text-base font-medium"
+                      className="rw-btn-primary inline-flex items-center justify-center px-7 py-3 text-base font-medium"
                     >
                       Read the latest
                     </a>
                     <a
-                      href="https://www.youtube.com/@sughoshdixit"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="rw-btn-ghost inline-flex items-center gap-2 justify-center px-8 py-3 text-base font-medium"
+                      href="/bookshelf"
+                      className="rw-btn-ghost inline-flex items-center justify-center px-7 py-3 text-base font-medium"
                     >
-                      <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-                      YouTube
+                      Bookshelf
                     </a>
                     <a
                       href="/about"
-                      className="rw-btn-ghost inline-flex items-center justify-center px-8 py-3 text-base font-medium"
+                      className="rw-btn-ghost inline-flex items-center justify-center px-7 py-3 text-base font-medium"
                     >
                       About me
                     </a>
                   </div>
                 </div>
 
-                <div className="space-y-4">
+                <div
+                  className="space-y-4"
+                  onMouseEnter={() => setIsCarouselPaused(true)}
+                  onMouseLeave={() => setIsCarouselPaused(false)}
+                >
                   <HeroLottieAccent />
                   {currentFeaturedPost && (
-                    <article className={`rounded-2xl border border-white/20 bg-white/10 backdrop-blur-md shadow-xl shadow-black/20 transition-opacity duration-500 ease-in-out ${isFeaturedFading ? 'opacity-0' : 'opacity-100'}`}>
+                    <article className={`rounded-2xl border border-white/25 bg-[#161513]/65 backdrop-blur-md shadow-xl shadow-black/25 transition-opacity duration-500 ease-in-out ${isFeaturedFading ? 'opacity-0' : 'opacity-100'}`}>
                       {currentFeaturedPost.data.HeaderImage && currentFeaturedPost.data.HeaderImage.trim() && (
-                        <div className="relative aspect-[2/1] overflow-hidden rounded-t-2xl">
+                        <a href={`/blogs/${generateSlug(currentFeaturedPost.data.Title)}`} className="relative block aspect-[2/1] overflow-hidden rounded-t-2xl">
                           <Image
                             src={currentFeaturedPost.data.HeaderImage}
-                            alt=""
+                            alt={currentFeaturedPost.data.Title}
                             layout="fill"
                             objectFit="cover"
                             objectPosition="top"
                             priority
                           />
-                        </div>
+                        </a>
                       )}
-                      <div className="p-6 md:p-8 space-y-4">
+                      <div className="p-6 md:p-7 space-y-3.5">
                         <div className="flex items-center justify-between flex-wrap gap-2">
-                          <div className="flex items-center flex-wrap gap-x-3 gap-y-1 text-sm text-[#B8E0D8]/80">
-                            <span className="font-semibold">
+                          <div className="flex items-center flex-wrap gap-x-2.5 gap-y-1 text-xs sm:text-sm text-[#EAE5DF]">
+                            <span className="font-semibold text-white">
                               {currentFeaturedPost.data.Author || "Sughosh Dixit"}
                             </span>
                             <span>&middot;</span>
@@ -436,16 +438,23 @@ export default function Home({ blogs, topics }) {
                             <span>{currentFeaturedPost.readTime.text}</span>
                           </div>
                           {featuredFeedPosts && featuredFeedPosts.length > 1 && (
-                            <div className="flex items-center gap-1.5">
-                              {featuredFeedPosts.map((_, i) => (
-                                <div key={i} className={`h-1.5 rounded-full transition-all duration-300 ${i === currentFeaturedIndex ? 'w-4 bg-[#E8572A]' : 'w-1.5 bg-white/20'}`}></div>
+                            <div className="flex items-center gap-1.5" role="tablist" aria-label="Featured essays">
+                              {featuredFeedPosts.map((item, i) => (
+                                <button
+                                  key={item?.data?.Id || i}
+                                  type="button"
+                                  onClick={() => setCurrentFeaturedIndex(i)}
+                                  aria-label={`View featured post ${i + 1}: ${item?.data?.Title || ""}`}
+                                  aria-selected={i === currentFeaturedIndex}
+                                  className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${i === currentFeaturedIndex ? 'w-5 bg-[#E8572A]' : 'w-2 bg-white/35 hover:bg-white/60'}`}
+                                />
                               ))}
                             </div>
                           )}
                         </div>
                         <h2
-                          className="text-2xl md:text-3xl text-white font-semibold leading-tight"
-                          style={{ fontFamily: "Charter, Georgia, serif" }}
+                          className="text-2xl md:text-3xl !text-white font-semibold leading-tight"
+                          style={{ fontFamily: "Charter, Georgia, serif", color: "#FFFFFF" }}
                         >
                           <a
                             href={`/blogs/${generateSlug(currentFeaturedPost.data.Title)}`}
@@ -454,10 +463,18 @@ export default function Home({ blogs, topics }) {
                             {currentFeaturedPost.data.Title}
                           </a>
                         </h2>
-                        <p className="text-base text-[#B8E0D8] leading-relaxed line-clamp-3">
+                        <p className="text-sm sm:text-base text-[#EAE5DF] leading-relaxed line-clamp-3">
                           {currentFeaturedPost.data.Abstract}
                         </p>
-                        <span className="inline-block px-3 py-1 rounded-full bg-[#C74634] text-white text-xs font-semibold">Featured</span>
+                        <div className="flex items-center justify-between pt-1">
+                          <span className="inline-block px-3 py-1 rounded-full bg-[#C74634] text-white text-xs font-semibold">Featured</span>
+                          <a
+                            href={`/blogs/${generateSlug(currentFeaturedPost.data.Title)}`}
+                            className="text-xs font-semibold uppercase tracking-wider text-[#F5E4D3] hover:text-white transition-colors"
+                          >
+                            Read essay &rarr;
+                          </a>
+                        </div>
                       </div>
                     </article>
                   )}
@@ -466,7 +483,270 @@ export default function Home({ blogs, topics }) {
             </div>
           </section>
 
-          {/* Value-first entry points */}
+          {/* Immediate Topic Discovery Bar */}
+          {tagPills.length > 0 && (
+            <section className="border-b border-[#E0DDD9] dark:border-[#3D3A36] rw-bg-page">
+              <div className="max-w-7xl mx-auto px-4 md:px-8 py-5">
+                <div className="flex w-full max-w-full items-center gap-3 overflow-x-auto no-scrollbar">
+                  <span className="uppercase tracking-wider text-xs font-semibold text-[#8c8169] dark:text-[#B8B4B0] shrink-0">
+                    Explore topics
+                  </span>
+                  <a
+                    href="/start-here"
+                    className="pro-chip inline-flex items-center whitespace-nowrap px-4 py-1.5 rounded-full text-sm font-semibold transition-colors bg-[#C74634] text-white hover:bg-[#A73A2C]"
+                  >
+                    Start Here
+                  </a>
+                  <a
+                    href="/bookshelf"
+                    className="pro-chip inline-flex items-center whitespace-nowrap px-4 py-1.5 rounded-full text-sm font-medium transition-colors bg-white text-[#4f4636] border border-[#E0DDD9] hover:border-[#C74634] dark:bg-[#2C2A27] dark:text-[#F5F4F2] dark:border-[#3D3A36]"
+                  >
+                    Bookshelf
+                  </a>
+                  {tagPills.map((topic) => (
+                    <a
+                      key={topic}
+                      href={`/topic/${encodeURIComponent(topic)}`}
+                      className="pro-chip inline-flex items-center whitespace-nowrap px-4 py-1.5 rounded-full text-sm font-medium transition-colors bg-white text-[#4f4636] border border-[#E0DDD9] hover:border-[#cbbf9f] hover:bg-[#faf5ec] dark:bg-[#2C2A27] dark:text-[#F5F4F2] dark:border-[#3D3A36] dark:hover:border-[#6E6B68]"
+                    >
+                      {topic}
+                    </a>
+                  ))}
+                </div>
+              </div>
+            </section>
+          )}
+
+          {/* Main Editorial Feed — surfaced immediately after Hero + Topics */}
+          <section id="latest-posts" className="py-12 md:py-16 border-b border-[#E0DDD9] dark:border-[#3D3A36]">
+            <div className="max-w-7xl mx-auto px-4 md:px-8 grid gap-12 lg:gap-16 lg:grid-cols-[minmax(0,2.2fr)_minmax(0,1fr)]">
+              <div className="space-y-12 min-w-0">
+                <div className="reveal rounded-3xl border border-[#E0DDD9] dark:border-[#3D3A36] bg-white/90 dark:bg-[#2C2A27] p-6 sm:p-8 shadow-soft">
+                  <p className="text-xs uppercase tracking-[0.2em] text-[#9a8f75] dark:text-[#6E6B68] mb-2">
+                    Editorial Feed
+                  </p>
+                  <h2
+                    className="text-2xl md:text-3xl font-semibold text-[#161513] dark:text-[#F5F4F2] mb-2"
+                    style={{ fontFamily: "Charter, Georgia, serif" }}
+                  >
+                    Latest essays from the editorial desk
+                  </h2>
+                  <p className="text-sm md:text-base text-[#5e5645] dark:text-[#B8B4B0]">
+                    Long-form writing across books, discipline, civilization, football, AI, and personal reflections.
+                  </p>
+                </div>
+
+                {featuredFeedPosts.length === 0 ? (
+                  <div className="reveal rounded-3xl border border-dashed border-[#d8cdb2] dark:border-[#3D3A36] bg-[#fffaf3] dark:bg-[#2C2A27] p-8">
+                    <h3
+                      className="text-xl font-semibold text-[#161513] dark:text-[#F5F4F2] mb-3"
+                      style={{ fontFamily: "Charter, Georgia, serif" }}
+                    >
+                      New essays coming soon
+                    </h3>
+                    <p className="text-[#5e5645] dark:text-[#B8B4B0] mb-5">
+                      You can continue with the curated tracks meanwhile:
+                    </p>
+                    <div className="flex flex-wrap gap-3">
+                      <a href="/start-here" className="pro-cta inline-flex items-center px-4 py-2 rounded-full bg-[#C74634] text-white text-sm font-medium hover:bg-[#A73A2C] transition-colors">Start Here</a>
+                      <a href="/bookshelf" className="pro-chip inline-flex items-center px-4 py-2 rounded-full border border-[#E0DDD9] dark:border-[#3D3A36] text-sm font-medium text-[#4f4636] dark:text-[#F5F4F2]">Bookshelf</a>
+                      <a href="/learning-path" className="pro-chip inline-flex items-center px-4 py-2 rounded-full border border-[#E0DDD9] dark:border-[#3D3A36] text-sm font-medium text-[#4f4636] dark:text-[#F5F4F2]">30-Day Challenge</a>
+                    </div>
+                  </div>
+                ) : featuredFeedPosts.map((blog) => (
+                  <article
+                    key={blog.data.Id}
+                    className="reveal group rounded-3xl border border-[#E0DDD9]/70 dark:border-[#3D3A36]/70 hover:border-[#C74634]/40 bg-white/90 dark:bg-[#2C2A27]/90 hover:bg-white transition-all duration-300 shadow-sm hover:shadow-[0_16px_60px_-30px_rgba(0,0,0,0.45)] dark:hover:bg-[#2C2A27]"
+                  >
+                    {getImageForBlog(blog) && (
+                      <a href={`/blogs/${generateSlug(blog.data.Title)}`} className="relative block aspect-[2/1] overflow-hidden rounded-t-3xl">
+                        <Image
+                          src={getImageForBlog(blog)}
+                          alt={blog.data.Title}
+                          layout="fill"
+                          objectFit="cover"
+                          objectPosition="top"
+                          className="group-hover:scale-105 transition-transform duration-500"
+                          loading="lazy"
+                        />
+                      </a>
+                    )}
+                    <div className="p-6 sm:p-8">
+                      <div className="flex flex-wrap items-center gap-2 text-sm text-[#6E6B68] dark:text-[#B8B4B0] mb-3">
+                        <span className="font-medium">
+                          {blog.data.Author || "Sughosh Dixit"}
+                        </span>
+                        <span>&middot;</span>
+                        <span>{blog.data.Date}</span>
+                        <span>&middot;</span>
+                        <span>{blog.readTime.text}</span>
+                      </div>
+                      <h3
+                        className="text-2xl md:text-3xl font-semibold text-[#161513] dark:text-[#F5F4F2] mb-3 leading-tight"
+                        style={{ fontFamily: "Charter, Georgia, serif" }}
+                      >
+                        <a
+                          href={`/blogs/${generateSlug(blog.data.Title)}`}
+                          className="hover:underline decoration-2 decoration-[#C74634]/50"
+                        >
+                          {blog.data.Title}
+                        </a>
+                      </h3>
+                      <p className="text-base md:text-lg text-[#4b4334] dark:text-[#B8B4B0] leading-relaxed line-clamp-3">
+                        {blog.data.Abstract}
+                      </p>
+                      <div className="flex flex-wrap items-center justify-between gap-4 mt-6 text-sm text-[#7c7461] dark:text-[#6E6B68]">
+                        <div className="flex flex-wrap items-center gap-2">
+                          {blog.data.Tags && blog.data.Tags.split(" ")
+                            .filter(Boolean)
+                            .slice(0, 3)
+                            .map((tag, index) => (
+                              <span
+                                key={index}
+                                className="px-3 py-1 rounded-full bg-[#f0e9dd] text-[#5b5241] text-xs font-medium dark:bg-[#3D3A36] dark:text-[#F5F4F2]"
+                              >
+                                {tag}
+                              </span>
+                            ))}
+                        </div>
+                        <div className="flex items-center flex-wrap gap-4 mt-auto">
+                          {(() => {
+                            const slug = generateSlug(blog.data.Title);
+                            const eng = engagementMap[slug];
+                            if (!eng) return null;
+                            return (
+                              <span className="flex items-center gap-3">
+                                {eng.likes > 0 && (
+                                  <span className="flex items-center gap-1" title="Likes">
+                                    <svg className="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20"><path d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" /></svg>
+                                    {eng.likes}
+                                  </span>
+                                )}
+                                {eng.comments > 0 && (
+                                  <span className="flex items-center gap-1" title="Comments">
+                                    <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" /></svg>
+                                    {eng.comments}
+                                  </span>
+                                )}
+                              </span>
+                            );
+                          })()}
+                          <a
+                            href={`/blogs/${generateSlug(blog.data.Title)}`}
+                            className="text-[#C74634] hover:text-[#A73A2C] font-semibold dark:text-[#E8572A] dark:hover:text-[#C74634]"
+                          >
+                            Continue reading &rarr;
+                          </a>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                ))}
+
+                {/* Homepage mid-feed ad */}
+                <AdUnit
+                  slot={process.env.NEXT_PUBLIC_ADSENSE_SLOT_MID_ARTICLE || ''}
+                  format="auto"
+                  style={{ margin: '24px auto', maxWidth: '728px' }}
+                />
+
+                {/* Curated Topic Playlists & Video/Podcast Shelves */}
+                <BlogPlaylists blogs={shelfBlogs} featuredSlugs={FEATURED_FEED_SLUGS} />
+                <DataScienceYouTubeShelf />
+                <FootballShelf />
+                <TechPodcastsShelf />
+              </div>
+
+              <aside className="space-y-10 min-w-0">
+                {trendingPosts.length > 0 && (
+                  <div className="reveal-right rounded-3xl border border-[#E0DDD9] dark:border-[#3D3A36] bg-white dark:bg-[#2C2A27] p-7 shadow-soft">
+                    <h2
+                      className="text-xl font-semibold text-[#161513] dark:text-[#F5F4F2] mb-6"
+                      style={{ fontFamily: "Charter, Georgia, serif" }}
+                    >
+                      Most Popular
+                    </h2>
+                    <div className="space-y-5">
+                      {trendingPosts.slice(0, 4).map((post, index) => (
+                        <article key={post.data.Id} className="flex gap-3.5 items-start">
+                          <span className="text-2xl font-bold text-[#d4c5a7] dark:text-[#f3d6a8]/70 leading-none shrink-0">
+                            {(index + 1).toString().padStart(2, "0")}
+                          </span>
+                          <div className="space-y-1.5 min-w-0">
+                            <a
+                              href={`/blogs/${generateSlug(post.data.Title)}`}
+                              className="block text-base font-semibold text-[#161513] dark:text-[#F5F4F2] hover:text-[#C74634] dark:hover:text-[#E8572A] leading-snug"
+                              style={{ fontFamily: "Charter, Georgia, serif" }}
+                            >
+                              {post.data.Title}
+                            </a>
+                            <div className="flex items-center gap-2 text-xs text-[#7c7461] dark:text-[#6E6B68]">
+                              <span>{post.data.Topic || "Essay"}</span>
+                              <span>&middot;</span>
+                              <span>{post.readTime.text}</span>
+                            </div>
+                          </div>
+                        </article>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                <div className="reveal-right stagger-2 shadow-soft">
+                  <NewsletterForm />
+                </div>
+
+                <div className="reveal-right stagger-3 rounded-3xl border border-[#E0DDD9] dark:border-[#3D3A36] bg-white dark:bg-[#2C2A27] p-6 shadow-soft space-y-4">
+                  <h3 className="text-xs font-semibold text-[#7a705a] dark:text-[#B8B4B0] uppercase tracking-widest">
+                    Explore More
+                  </h3>
+                  <div className="space-y-3">
+                    <a
+                      href="/bookshelf"
+                      className="flex items-center justify-between text-sm text-[#4f4636] dark:text-[#F5F4F2] hover:text-[#C74634] dark:hover:text-[#E8572A] transition-colors"
+                    >
+                      Bookshelf
+                      <span className="text-xs text-[#9a8f75] dark:text-[#6E6B68]">Reading notes & queue</span>
+                    </a>
+                    <a
+                      href="/start-here"
+                      className="flex items-center justify-between text-sm text-[#4f4636] dark:text-[#F5F4F2] hover:text-[#C74634] dark:hover:text-[#E8572A] transition-colors"
+                    >
+                      Start Here
+                      <span className="text-xs text-[#9a8f75] dark:text-[#6E6B68]">Guided paths</span>
+                    </a>
+                    <a
+                      href="/projects"
+                      className="flex items-center justify-between text-sm text-[#4f4636] dark:text-[#F5F4F2] hover:text-[#C74634] dark:hover:text-[#E8572A] transition-colors"
+                    >
+                      Portfolio & Projects
+                      <span className="text-xs text-[#9a8f75] dark:text-[#6E6B68]">GitHub & systems</span>
+                    </a>
+                    <a
+                      href="/key"
+                      className="flex items-center justify-between text-sm text-[#4f4636] dark:text-[#F5F4F2] hover:text-[#C74634] dark:hover:text-[#E8572A] transition-colors"
+                    >
+                      Key Terms
+                      <span className="text-xs text-[#9a8f75] dark:text-[#6E6B68]">Data glossary</span>
+                    </a>
+                    <a
+                      href="/about"
+                      className="flex items-center justify-between text-sm text-[#4f4636] dark:text-[#F5F4F2] hover:text-[#C74634] dark:hover:text-[#E8572A] transition-colors"
+                    >
+                      About Sughosh
+                      <span className="text-xs text-[#9a8f75] dark:text-[#6E6B68]">Story & background</span>
+                    </a>
+                  </div>
+                </div>
+
+                <div className="reveal-right stagger-4">
+                  <SocialFeeds />
+                </div>
+              </aside>
+            </div>
+          </section>
+
+          {/* Value-first entry points (placed below main reading feed to eliminate scroll fatigue) */}
           {valueTracks.length > 0 && (
             <section className="border-b border-[#E0DDD9] dark:border-[#3D3A36] rw-bg-page">
               <div className="max-w-7xl mx-auto px-4 md:px-8 py-14">
@@ -478,10 +758,10 @@ export default function Home({ blogs, topics }) {
                     className="text-2xl md:text-3xl font-semibold text-[#161513] dark:text-[#F5F4F2] mb-3"
                     style={{ fontFamily: "Charter, Georgia, serif" }}
                   >
-                    Get value in your first 10 minutes
+                    Guided tracks by goal
                   </h2>
                   <p className="text-[#5e5645] dark:text-[#B8B4B0] max-w-3xl">
-                    Pick a goal and jump straight to the most relevant posts from the current archive. Each track is curated to help you learn, apply, and think better.
+                    Pick a goal and jump straight to the most relevant posts from the archive.
                   </p>
                 </div>
 
@@ -529,7 +809,7 @@ export default function Home({ blogs, topics }) {
             </section>
           )}
 
-          {/* Brand proof + positioning strip */}
+          {/* Brand proof + Signals strip */}
           <section className="border-b border-[#E0DDD9] dark:border-[#3D3A36] bg-white/80 dark:bg-[#23211f]/70">
             <div className="max-w-7xl mx-auto px-4 md:px-8 py-10">
               <div className="grid gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
@@ -550,11 +830,11 @@ export default function Home({ blogs, topics }) {
                     <a href="/start-here" className="pro-chip inline-flex items-center px-4 py-2 rounded-full border border-[#E0DDD9] dark:border-[#3D3A36] text-sm font-medium text-[#4f4636] dark:text-[#F5F4F2]">
                       Reader journey
                     </a>
-                    <a href="/dashboard" className="pro-chip inline-flex items-center px-4 py-2 rounded-full border border-[#E0DDD9] dark:border-[#3D3A36] text-sm font-medium text-[#4f4636] dark:text-[#F5F4F2]">
-                      Creator dashboard
+                    <a href="/bookshelf" className="pro-chip inline-flex items-center px-4 py-2 rounded-full border border-[#E0DDD9] dark:border-[#3D3A36] text-sm font-medium text-[#4f4636] dark:text-[#F5F4F2]">
+                      Bookshelf
                     </a>
-                    <a href="/ai-gallery" className="pro-chip inline-flex items-center px-4 py-2 rounded-full border border-[#E0DDD9] dark:border-[#3D3A36] text-sm font-medium text-[#4f4636] dark:text-[#F5F4F2]">
-                      AI gallery
+                    <a href="/consulting" className="pro-chip inline-flex items-center px-4 py-2 rounded-full border border-[#E0DDD9] dark:border-[#3D3A36] text-sm font-medium text-[#4f4636] dark:text-[#F5F4F2]">
+                      Work with me
                     </a>
                   </div>
                   <div className="mt-6">
@@ -643,346 +923,20 @@ export default function Home({ blogs, topics }) {
             </div>
           </section>
 
-
-
-          {/* Topics rail */}
-          {tagPills.length > 0 && (
-            <section className="border-b border-[#E0DDD9] dark:border-[#3D3A36] rw-bg-page">
-              <div className="max-w-7xl mx-auto px-4 md:px-8 py-6">
-                <div className="flex w-full max-w-full items-center gap-4 overflow-x-auto no-scrollbar">
-                  <span className="uppercase tracking-wider text-xs font-semibold text-[#8c8169] dark:text-[#B8B4B0]">
-                    Explore topics
-                  </span>
-                  <a
-                    href="/archive"
-                    className="pro-chip inline-flex items-center whitespace-nowrap px-4 py-2 rounded-full text-sm font-medium transition-colors bg-white text-[#4f4636] border border-[#E0DDD9] hover:border-[#cbbf9f] hover:bg-[#faf5ec] dark:bg-gray-900 dark:text-gray-200 dark:border-gray-800 dark:hover:border-gray-700 dark:hover:bg-gray-800/80"
-                  >
-                    All
-                  </a>
-                  {tagPills.map((topic) => (
-                    <a
-                      key={topic}
-                      href={`/topic/${encodeURIComponent(topic)}`}
-                      className="pro-chip inline-flex items-center whitespace-nowrap px-4 py-2 rounded-full text-sm font-medium transition-colors bg-white text-[#4f4636] border border-[#E0DDD9] hover:border-[#cbbf9f] hover:bg-[#faf5ec] dark:bg-gray-900 dark:text-gray-200 dark:border-gray-800 dark:hover:border-gray-700 dark:hover:bg-gray-800/80"
-                    >
-                      {topic}
-                    </a>
-                  ))}
-                </div>
-              </div>
-            </section>
-          )}
-
           <section className="border-b border-[#E0DDD9] dark:border-[#3D3A36] rw-bg-page">
             <div className="max-w-7xl mx-auto px-4 md:px-8 py-12">
               <TopicWordCloud />
             </div>
           </section>
 
-          {/* Trending */}
-          {trendingPosts.length > 0 && (
-            <section className="border-b border-[#E0DDD9] dark:border-[#3D3A36]">
-              <div className="max-w-7xl mx-auto px-4 md:px-8 py-16">
-                <div className="flex items-center gap-3 mb-10 text-[#161513] dark:text-[#F5F4F2] reveal">
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    strokeWidth={1.5}
-                    stroke="currentColor"
-                    className="w-7 h-7"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      d="M12 6v12m6-6H6"
-                    />
-                  </svg>
-                  <h2 className="text-2xl font-semibold tracking-tight" style={{ fontFamily: "Charter, Georgia, serif" }}>
-                    Trending essays
-                  </h2>
-                </div>
-                <div className="grid gap-10 md:grid-cols-2">
-                  {trendingPosts.map((post, index) => (
-                    <article key={post.data.Id} className={`flex space-x-4 md:space-x-6 reveal stagger-${Math.min(index + 1, 6)}`}>
-                      <span className="text-3xl md:text-[42px] font-bold text-[#d4c5a7] leading-none dark:text-[#f3d6a8] shrink-0">
-                        {(index + 1).toString().padStart(2, "0")}
-                      </span>
-                      <div className="space-y-3 flex-1 min-w-0">
-                        <div className="flex items-center flex-wrap gap-2 text-sm text-[#6E6B68] dark:text-[#B8B4B0]">
-                          <span className="font-medium">
-                            {post.data.Author || "Sughosh Dixit"}
-                          </span>
-                          <span>•</span>
-                          <span>{post.data.Date}</span>
-                        </div>
-                        <h3
-                          className="text-xl md:text-2xl font-semibold text-[#161513] dark:text-[#F5F4F2] leading-tight hover:underline"
-                          style={{ fontFamily: "Charter, Georgia, serif" }}
-                        >
-                          <a href={`/blogs/${generateSlug(post.data.Title)}`}>
-                            {post.data.Title}
-                          </a>
-                        </h3>
-                        <p className="text-sm text-[#494132] dark:text-[#B8B4B0] line-clamp-3">
-                          {post.data.Abstract}
-                        </p>
-                        <div className="flex items-center gap-4 text-sm text-[#7c7461] dark:text-[#6E6B68]">
-                          <span>{post.readTime.text}</span>
-                          {(() => {
-                            const slug = generateSlug(post.data.Title);
-                            const eng = engagementMap[slug];
-                            if (!eng) return null;
-                            return (
-                              <span className="flex items-center gap-3">
-                                {eng.likes > 0 && (
-                                  <span className="flex items-center gap-1" title="Likes">
-                                    <svg className="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20"><path d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" /></svg>
-                                    {eng.likes}
-                                  </span>
-                                )}
-                                {eng.comments > 0 && (
-                                  <span className="flex items-center gap-1" title="Comments">
-                                    <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" /></svg>
-                                    {eng.comments}
-                                  </span>
-                                )}
-                              </span>
-                            );
-                          })()}
-                        </div>
-                      </div>
-                    </article>
-                  ))}
-                </div>
-              </div>
-            </section>
-          )}
-
-          {/* Homepage mid-page ad */}
-          <div className="max-w-7xl mx-auto px-4 md:px-8">
-            <AdUnit
-              slot={process.env.NEXT_PUBLIC_ADSENSE_SLOT_MID_ARTICLE || ''}
-              format="auto"
-              style={{ margin: '40px auto', maxWidth: '728px' }}
-            />
+          <div className="max-w-7xl mx-auto px-4 md:px-8 py-10 flex justify-center">
+            <a
+              href="/archive"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-[#E0DDD9] dark:border-[#3D3A36] bg-white/90 dark:bg-[#2C2A27]/90 text-sm font-semibold text-[#695f4b] dark:text-[#B8B4B0] shadow-soft hover:border-[#cbbf9f] transition-colors"
+            >
+              Browse the full archive &rarr;
+            </a>
           </div>
-
-          {/* Main feed */}
-          <section id="latest-posts" className="py-16">
-            <div className="max-w-7xl mx-auto px-4 md:px-8 grid gap-16 lg:grid-cols-[minmax(0,2.2fr)_minmax(0,1fr)]">
-              <div className="space-y-14 min-w-0">
-                <div className="reveal rounded-3xl border border-[#E0DDD9] dark:border-[#3D3A36] bg-white/90 dark:bg-[#2C2A27] p-8 shadow-soft">
-                  <p className="text-xs uppercase tracking-[0.2em] text-[#9a8f75] dark:text-[#6E6B68] mb-2">
-                    Editorial Feed
-                  </p>
-                  <h2
-                    className="text-2xl md:text-3xl font-semibold text-[#161513] dark:text-[#F5F4F2] mb-2"
-                    style={{ fontFamily: "Charter, Georgia, serif" }}
-                  >
-                    Latest essays from the editorial desk
-                  </h2>
-                  <p className="text-sm md:text-base text-[#5e5645] dark:text-[#B8B4B0]">
-                    Long-form writing across civilization, football, AI, and personal reflections.
-                  </p>
-                </div>
-                <BlogPlaylists blogs={shelfBlogs} featuredSlugs={FEATURED_FEED_SLUGS} />
-                <DataScienceYouTubeShelf />
-                <FootballShelf />
-                <TechPodcastsShelf />
-                {featuredFeedPosts.length === 0 ? (
-                  <div className="reveal rounded-3xl border border-dashed border-[#d8cdb2] dark:border-[#3D3A36] bg-[#fffaf3] dark:bg-[#2C2A27] p-8">
-                    <h3
-                      className="text-xl font-semibold text-[#161513] dark:text-[#F5F4F2] mb-3"
-                      style={{ fontFamily: "Charter, Georgia, serif" }}
-                    >
-                      New essays coming soon
-                    </h3>
-                    <p className="text-[#5e5645] dark:text-[#B8B4B0] mb-5">
-                      You can continue with the curated tracks meanwhile:
-                    </p>
-                    <div className="flex flex-wrap gap-3">
-                      <a href="/start-here" className="pro-cta inline-flex items-center px-4 py-2 rounded-full bg-[#C74634] text-white text-sm font-medium hover:bg-[#A73A2C] transition-colors">Start Here</a>
-                      <a href="/learning-path" className="pro-chip inline-flex items-center px-4 py-2 rounded-full border border-[#E0DDD9] dark:border-[#3D3A36] text-sm font-medium text-[#4f4636] dark:text-[#F5F4F2]">30-Day Challenge</a>
-                      <a href="/archive" className="pro-chip inline-flex items-center px-4 py-2 rounded-full border border-[#E0DDD9] dark:border-[#3D3A36] text-sm font-medium text-[#4f4636] dark:text-[#F5F4F2]">Archive</a>
-                    </div>
-                  </div>
-                ) : featuredFeedPosts.map((blog) => (
-                  <article
-                    key={blog.data.Id}
-                    className="reveal group rounded-3xl border border-transparent hover:border-[#dfd2b7] bg-white/85 dark:bg-[#2C2A27]/90 hover:bg-white transition-all duration-300 shadow-lg shadow-transparent hover:shadow-[0_16px_60px_-30px_rgba(0,0,0,0.45)] dark:hover:bg-[#2C2A27]"
-                  >
-                    {getImageForBlog(blog) && (
-                      <a href={`/blogs/${generateSlug(blog.data.Title)}`} className="relative block aspect-[2/1] overflow-hidden rounded-t-3xl">
-                        <Image
-                          src={getImageForBlog(blog)}
-                          alt=""
-                          layout="fill"
-                          objectFit="cover"
-                          objectPosition="top"
-                          className="group-hover:scale-105 transition-transform duration-500"
-                          loading="lazy"
-                        />
-                      </a>
-                    )}
-                    <div className="p-8">
-                      <div className="flex flex-wrap items-center gap-2 text-sm text-[#6E6B68] dark:text-[#B8B4B0] mb-4">
-                        <span className="font-medium">
-                          {blog.data.Author || "Sughosh Dixit"}
-                        </span>
-                        <span>&middot;</span>
-                        <span>{blog.data.Date}</span>
-                        <span>&middot;</span>
-                        <span>{blog.readTime.text}</span>
-                      </div>
-                      <h3
-                        className="text-2xl md:text-3xl font-semibold text-[#161513] dark:text-[#F5F4F2] mb-4 leading-tight"
-                        style={{ fontFamily: "Charter, Georgia, serif" }}
-                      >
-                        <a
-                          href={`/blogs/${generateSlug(blog.data.Title)}`}
-                          className="hover:underline decoration-2 decoration-[#C74634]/50"
-                        >
-                          {blog.data.Title}
-                        </a>
-                      </h3>
-                      <p className="text-base md:text-lg text-[#4b4334] dark:text-[#B8B4B0] leading-relaxed line-clamp-3">
-                        {blog.data.Abstract}
-                      </p>
-                      <div className="flex flex-wrap items-center justify-between gap-4 mt-6 text-sm text-[#7c7461] dark:text-[#6E6B68]">
-                        <div className="flex flex-wrap items-center gap-2">
-                          {blog.data.Tags && blog.data.Tags.split(" ")
-                            .filter(Boolean)
-                            .slice(0, 3)
-                            .map((tag, index) => (
-                              <span
-                                key={index}
-                                className="px-3 py-1 rounded-full bg-[#f0e9dd] text-[#5b5241] text-xs font-medium dark:bg-[#3D3A36] dark:text-[#F5F4F2]"
-                              >
-                                {tag}
-                              </span>
-                            ))}
-                        </div>
-                        <div className="flex items-center flex-wrap gap-4 mt-auto">
-                          {(() => {
-                            const slug = generateSlug(blog.data.Title);
-                            const eng = engagementMap[slug];
-                            if (!eng) return null;
-                            return (
-                              <span className="flex items-center gap-3">
-                                {eng.likes > 0 && (
-                                  <span className="flex items-center gap-1" title="Likes">
-                                    <svg className="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20"><path d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" /></svg>
-                                    {eng.likes}
-                                  </span>
-                                )}
-                                {eng.comments > 0 && (
-                                  <span className="flex items-center gap-1" title="Comments">
-                                    <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" /></svg>
-                                    {eng.comments}
-                                  </span>
-                                )}
-                              </span>
-                            );
-                          })()}
-                          <a
-                            href={`/blogs/${generateSlug(blog.data.Title)}`}
-                            className="text-[#C74634] hover:text-[#A73A2C] font-semibold dark:text-[#E8572A] dark:hover:text-[#C74634]"
-                          >
-                            Continue reading &rarr;
-                          </a>
-                        </div>
-                      </div>
-                    </div>
-                  </article>
-                ))}
-              </div>
-
-              <aside className="space-y-12 min-w-0">
-                <div className="reveal-right rounded-3xl border border-[#E0DDD9] dark:border-[#3D3A36] bg-white dark:bg-[#2C2A27] p-8 shadow-soft">
-                  <h2
-                    className="text-xl font-semibold text-[#161513] dark:text-[#F5F4F2] mb-6"
-                    style={{ fontFamily: "Charter, Georgia, serif" }}
-                  >
-                    Editorial Picks
-                  </h2>
-                  <div className="space-y-6">
-                    {featuredFeedPosts.map((post) => (
-                      <article key={post.data.Id} className="space-y-2">
-                        <a
-                          href={`/blogs/${generateSlug(post.data.Title)}`}
-                          className="text-lg font-semibold text-[#161513] dark:text-[#F5F4F2] hover:underline leading-snug"
-                          style={{ fontFamily: "Charter, Georgia, serif" }}
-                        >
-                          {post.data.Title}
-                        </a>
-                        <p className="text-sm text-[#5e5645] dark:text-[#B8B4B0] line-clamp-2">
-                          {post.data.Abstract}
-                        </p>
-                        <div className="flex items-center gap-2 text-xs text-[#7c7461] dark:text-[#6E6B68]">
-                          <span>{post.data.Author || "Sughosh Dixit"}</span>
-                          <span>•</span>
-                          <span>{post.readTime.text}</span>
-                        </div>
-                      </article>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="reveal-right stagger-2 shadow-soft">
-                  <NewsletterForm />
-                </div>
-
-                <div className="reveal-right stagger-3 rounded-3xl border border-[#E0DDD9] dark:border-[#3D3A36] bg-white dark:bg-[#2C2A27] p-6 shadow-soft space-y-4">
-                  <h3 className="text-sm font-semibold text-[#7a705a] dark:text-[#B8B4B0] uppercase tracking-widest">
-                    Follow along
-                  </h3>
-                  <div className="space-y-3">
-                    <a
-                      href="/ai-gallery"
-                      className="flex items-center justify-between text-sm text-[#4f4636] dark:text-[#F5F4F2] hover:text-[#C74634] dark:hover:text-[#E8572A] transition-colors"
-                    >
-                      AI Gallery
-                      <span className="text-xs text-[#9a8f75] dark:text-[#6E6B68]">New drops weekly</span>
-                    </a>
-                    <a
-                      href="/dashboard"
-                      className="flex items-center justify-between text-sm text-[#4f4636] dark:text-[#F5F4F2] hover:text-[#C74634] dark:hover:text-[#E8572A] transition-colors"
-                    >
-                      Dashboard
-                      <span className="text-xs text-[#9a8f75] dark:text-[#6E6B68]">Behind the scenes</span>
-                    </a>
-                    <a
-                      href="/key"
-                      className="flex items-center justify-between text-sm text-[#4f4636] dark:text-[#F5F4F2] hover:text-[#C74634] dark:hover:text-[#E8572A] transition-colors"
-                    >
-                      Key Terms
-                      <span className="text-xs text-[#9a8f75] dark:text-[#6E6B68]">Data glossary</span>
-                    </a>
-                    <a
-                      href="/archive"
-                      className="flex items-center justify-between text-sm text-[#4f4636] dark:text-[#F5F4F2] hover:text-[#C74634] dark:hover:text-[#E8572A] transition-colors"
-                    >
-                      Archive
-                      <span className="text-xs text-[#9a8f75] dark:text-[#6E6B68]">Off the main shelf</span>
-                    </a>
-                  </div>
-                </div>
-
-                <div className="reveal-right stagger-4">
-                  <SocialFeeds />
-                </div>
-              </aside>
-            </div>
-            <div className="max-w-7xl mx-auto px-4 md:px-8 mt-12 flex justify-center">
-              <a
-                href="/archive"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-[#E0DDD9] dark:border-[#3D3A36] bg-white/90 dark:bg-[#2C2A27]/90 text-sm font-semibold text-[#695f4b] dark:text-[#B8B4B0] shadow-soft hover:border-[#cbbf9f] transition-colors"
-              >
-                Browse the full archive &rarr;
-              </a>
-            </div>
-          </section>
         </main>
 
         <Footer />

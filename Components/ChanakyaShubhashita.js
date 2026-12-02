@@ -586,35 +586,31 @@ const BLOG_SPECIFIC_SHUBHASHITAS = {
 };
 
 function ChanakyaShubhashita({ topic, blogId, blogTitle }) {
-  const [isVisible, setIsVisible] = useState(false);
+  const [isVisible, setIsVisible] = useState(true);
 
   useEffect(() => {
-    // Show immediately when page loads, with a small delay for smooth appearance
-    // This will happen every time the blog is opened
-    const timer = setTimeout(() => {
-      setIsVisible(true);
-    }, 500); // Small delay for better UX
-    
-    return () => clearTimeout(timer);
-  }, [blogId]); // Re-run when blogId changes (different blog)
+    setIsVisible(true);
+  }, [blogId]);
 
   const handleClose = () => {
-    // Close the widget for the current session only
-    // It will show again when the page is reloaded or revisited
     setIsVisible(false);
   };
 
   // Get shubhashita - priority: blog-specific > topic-based > default
+  const safeTitle = (blogTitle || '').toLowerCase();
   let shubhashita = BLOG_SPECIFIC_SHUBHASHITAS[blogId] || 
-                    Object.values(BLOG_SPECIFIC_SHUBHASHITAS).find(shub => blogTitle.toLowerCase().includes(Object.keys(BLOG_SPECIFIC_SHUBHASHITAS).find(key => BLOG_SPECIFIC_SHUBHASHITAS[key] === shub).toLowerCase())) ||
+                    Object.values(BLOG_SPECIFIC_SHUBHASHITAS).find(shub => safeTitle.includes(Object.keys(BLOG_SPECIFIC_SHUBHASHITAS).find(key => BLOG_SPECIFIC_SHUBHASHITAS[key] === shub).toLowerCase())) ||
                     SHUBHASHITAS[topic] || 
                     SHUBHASHITAS['default'];
 
   if (!isVisible) return null;
 
   return (
-    <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 w-[calc(100%-2rem)] sm:w-auto sm:max-w-md animate-slide-up">
-      <div className="bg-gradient-to-br from-amber-50 to-orange-50 dark:from-amber-900/20 dark:to-orange-900/20 border-2 border-amber-200 dark:border-amber-800 rounded-lg shadow-xl p-4 sm:p-6 backdrop-blur-sm">
+    <aside
+      aria-label="Chanakya Niti reflection"
+      className="my-8 sm:my-10 w-full"
+    >
+      <div className="bg-gradient-to-br from-[#FFF9EE] to-[#FAF3E6] dark:from-[#2C2824] dark:to-[#24201C] border border-[#E6D7BE] dark:border-[#4A3F32] rounded-2xl shadow-sm p-5 sm:p-6">
         {/* Header */}
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-2">
@@ -683,7 +679,7 @@ function ChanakyaShubhashita({ topic, blogId, blogTitle }) {
           </div>
         </div>
       </div>
-    </div>
+    </aside>
   );
 }
 

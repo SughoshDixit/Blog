@@ -66,13 +66,13 @@ function ReadingTimeRemaining({ readTime, articleRef }) {
   }
 
   return (
-    <div className="fixed top-20 right-4 sm:right-6 z-30 bg-white/95 dark:bg-[#2C2A27]/95 backdrop-blur-md rounded-full shadow-lg border border-[#E0DDD9] dark:border-[#3D3A36] px-3.5 py-1.5 flex items-center gap-2 text-xs text-[#5e5645] dark:text-[#B8B4B0] font-medium">
-      <FaClock className="text-[#C74634] dark:text-[#E8572A] text-xs" />
+    <div className="hidden md:flex fixed top-20 right-4 z-30 bg-white/95 dark:bg-[#2C2A27]/95 backdrop-blur-md rounded-full shadow-lg border border-[#E0DDD9] dark:border-[#3D3A36] px-3 py-1 items-center gap-1.5 text-[11px] text-[#5e5645] dark:text-[#B8B4B0] font-medium">
+      <FaClock className="text-[#C74634] dark:text-[#E8572A] text-[10px]" />
       <span>{timeRemaining} left</span>
       {finishBy && (
         <>
           <span className="opacity-40">·</span>
-          <span className="hidden sm:inline">Finish by {finishBy}</span>
+          <span>~{finishBy}</span>
         </>
       )}
     </div>

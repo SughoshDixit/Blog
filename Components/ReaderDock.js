@@ -51,7 +51,7 @@ export default function ReaderDock({ articleRef, headings = [] }) {
 
       {/* Unified Floating Reader Dock */}
       <div
-        className="fixed bottom-4 left-4 sm:bottom-6 sm:left-6 z-40 inline-flex items-center gap-1 p-1 rounded-full bg-white/95 dark:bg-[#2C2A27]/95 border border-[#E0DDD9] dark:border-[#3D3A36] shadow-xl backdrop-blur-md"
+        className="fixed bottom-16 left-3 md:bottom-6 md:left-6 z-40 inline-flex items-center gap-1 p-1 rounded-full bg-white/95 dark:bg-[#2C2A27]/95 border border-[#E0DDD9] dark:border-[#3D3A36] shadow-xl backdrop-blur-md"
         role="toolbar"
         aria-label="Reader controls"
       >

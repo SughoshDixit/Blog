@@ -36,17 +36,17 @@ export default function HeroLottieAccent() {
   return (
     <div className="reveal-scale rounded-2xl border border-white/20 bg-white/10 backdrop-blur-md px-4 py-3 shadow-lg shadow-black/20 w-full">
       <div className="flex items-center justify-between mb-3">
-        <p className="text-[11px] uppercase tracking-[0.24em] text-[#B8E0D8]/80 flex items-center gap-2 m-0">
+        <p className="text-[11px] uppercase tracking-[0.24em] text-[#EAE5DF] flex items-center gap-2 m-0">
           <span className="relative flex h-2 w-2">
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#E8572A] opacity-75"></span>
             <span className="relative inline-flex rounded-full h-2 w-2 bg-[#C74634]"></span>
           </span>
           Live Football News
         </p>
-        <FaFutbol className="text-white/40 text-sm animate-[spin_4s_linear_infinite]" />
+        <FaFutbol className="text-white/50 text-sm animate-[spin_4s_linear_infinite]" />
       </div>
       
-      <div className="overflow-hidden rounded-xl border border-white/10 bg-[#161513]/60 relative p-3 md:p-4">
+      <div className="overflow-hidden rounded-xl border border-white/15 bg-[#161513]/85 relative p-3 md:p-4">
         {/* Background tactical lines */}
         <div className="absolute inset-0 opacity-10 bg-[linear-gradient(rgba(255,255,255,0.1)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.1)_1px,transparent_1px)] bg-[size:16px_16px]"></div>
         
@@ -82,13 +82,13 @@ export default function HeroLottieAccent() {
               )}
               <div className="flex-1 min-w-0">
                 <h3 
-                  className="text-white text-[13px] md:text-sm font-semibold leading-tight line-clamp-3 group-hover:text-[#F5E4D3] transition-colors"
-                  style={{ fontFamily: "Charter, Georgia, serif" }}
+                  className="!text-white text-[13px] md:text-sm font-semibold leading-tight line-clamp-3 group-hover:!text-[#F5E4D3] transition-colors"
+                  style={{ fontFamily: "Charter, Georgia, serif", color: "#FFFFFF" }}
                   title={currentItem.title}
                 >
                   {currentItem.title}
                 </h3>
-                <div className="mt-2 text-[10px] md:text-[11px] text-[#B8E0D8]/60 flex items-center gap-1 group-hover:text-[#C74634] transition-colors uppercase tracking-wider font-semibold">
+                <div className="mt-2 text-[10px] md:text-[11px] text-[#F5E4D3] flex items-center gap-1 group-hover:text-[#E8572A] transition-colors uppercase tracking-wider font-semibold">
                   Read story &rarr;
                 </div>
               </div>

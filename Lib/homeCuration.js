@@ -9,6 +9,7 @@ import { generateSlug } from "./utils";
  * differences do not matter.
  */
 export const FEATURED_FEED_TITLES = [
+  "Dopamine Detox by Thibaut Meurisse — Book Notes & Honest Critique",
   "Why Do We Go to the Gym? Rented Discipline vs. Real Stamina",
   "Stop Defending Hindu Rituals with Pseudoscience",
   "Why Support Liverpool F.C? The Beautiful Game vs The Lazy Game",

@@ -83,16 +83,25 @@ body {
   background-image: url("/redwood-imgs/texture-6.png");
 }
 
-/* Blog headings */
-h1, h2, h3, h4, h5, h6 {
-  font-family: 'Charter', Georgia, serif;
-  font-weight: 400;
-  line-height: 1.2;
-  color: #161513;
+/* Blog headings inside Tailwind base layer so utility colors (.text-white, etc.) always win */
+@layer base {
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Charter', Georgia, serif;
+    font-weight: 400;
+    line-height: 1.2;
+    color: #161513;
+  }
+
+  .dark h1, .dark h2, .dark h3, .dark h4, .dark h5, .dark h6 {
+    color: #F5F4F2;
+  }
 }
 
-.dark h1, .dark h2, .dark h3, .dark h4, .dark h5, .dark h6 {
-  color: #F5F4F2;
+.rw-hero h1,
+.rw-hero h2,
+.rw-hero h3,
+.rw-hero h4 {
+  color: #FFFFFF;
 }
 
 /* Blog article content */

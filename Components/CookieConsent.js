@@ -69,7 +69,7 @@ export default function CookieConsent() {
       role="dialog"
       aria-live="polite"
       aria-label="Cookie preferences"
-      className="fixed bottom-4 left-4 right-4 sm:left-6 sm:right-auto sm:max-w-md z-[9990] rounded-2xl border border-[#E0DDD9] dark:border-[#3D3A36] bg-white/95 dark:bg-[#2C2A27]/95 backdrop-blur-md shadow-2xl p-5 transition-all"
+      className="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:max-w-sm z-[9990] rounded-2xl border border-[#E0DDD9] dark:border-[#3D3A36] bg-white/95 dark:bg-[#2C2A27]/95 backdrop-blur-md shadow-2xl p-4 sm:p-5 transition-all"
     >
       <p className="text-sm font-semibold text-[#161513] dark:text-[#F5F4F2] mb-1.5">
         Cookies &amp; Privacy

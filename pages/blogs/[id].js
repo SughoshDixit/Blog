@@ -212,7 +212,7 @@ function BlogPost({ data, content, id, headings, topics, readTime, allBlogs, cur
         />
       </Head>
 
-      <div className="min-h-screen relative bg-white dark:bg-gray-900">
+      <div className="min-h-screen relative bg-[#FAF8F6] dark:bg-[#201E1C] pb-16 md:pb-0">
         <ReadingProgress />
         <ReadingProgressSync slug={id} />
         <Navbar topics={topics} />
@@ -222,15 +222,32 @@ function BlogPost({ data, content, id, headings, topics, readTime, allBlogs, cur
             {`fetch('/api/visits', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ pid: '${id}' }) }).catch(()=>{});`}
           </Script>
           
-          {/* Medium-style article layout */}
-          <div className="max-w-4xl mx-auto px-4 sm:px-6 overflow-x-hidden">
+          {/* Medium-style article layout (overflow-x: clip preserves position: sticky in sidebar) */}
+          <div className="max-w-4xl mx-auto px-4 sm:px-6" style={{ overflowX: "clip" }}>
             <BlogInner data={data} content={content} headings={headings} readTime={readTime} allBlogs={allBlogs} postId={id} />
-            
+
+            {/* Immediate post-read engagement bar (Like, Save, Share, Print) */}
+            <div className="mt-8 sm:mt-10 pt-6 border-t border-[#E0DDD9] dark:border-[#3D3A36]">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div className="flex items-center justify-center sm:justify-start flex-wrap gap-x-6 gap-y-3">
+                  <LikeBtn id={id} className="py-0" />
+                  <BookmarkBtn postId={id} postTitle={data.Title} postData={data} />
+                  <BlogShare data={data} />
+                </div>
+                <div className="flex items-center justify-center sm:justify-end gap-4">
+                  <div className="text-sm text-[#6E6B68] dark:text-[#B8B4B0]">
+                    {readTime}
+                  </div>
+                  <PrintButton />
+                </div>
+              </div>
+            </div>
+
             {/* Interactive 1-click Reader Poll */}
             <ArticlePoll data={data} slug={id} />
 
             {/* Inline Newsletter Capture */}
-            <div className="mt-12 sm:mt-16">
+            <div className="mt-10 sm:mt-12">
               <NewsletterForm compact={true} />
             </div>
 
@@ -244,28 +261,11 @@ function BlogPost({ data, content, id, headings, topics, readTime, allBlogs, cur
             {/* Reading History Tracker */}
             <ReadingHistory postId={id} postTitle={data.Title} postData={data} />
 
-            {/* Chanakya Shubhashita Widget */}
+            {/* Inline Chanakya Shubhashita Reflection */}
             <ChanakyaShubhashita topic={data.Topic} blogId={id} blogTitle={data.Title} />
 
-            {/* Medium-style engagement section */}
-            <div className="mt-12 sm:mt-16 pt-6 sm:pt-8 border-t border-gray-200 dark:border-gray-700">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 sm:mb-8">
-                <div className="flex items-center justify-center sm:justify-start flex-wrap gap-x-6 gap-y-3">
-                  <LikeBtn id={id} className="py-0" />
-                  <BookmarkBtn postId={id} postTitle={data.Title} postData={data} />
-                  <BlogShare data={data} />
-                </div>
-                <div className="flex items-center justify-center sm:justify-end gap-4">
-                  <div className="text-sm text-gray-500 dark:text-gray-400">
-                    {readTime}
-                  </div>
-                  <PrintButton />
-                </div>
-              </div>
-            </div>
-
             <section
-              className="mt-12 sm:mt-16 pt-8 border-t border-gray-200 dark:border-gray-700"
+              className="mt-12 sm:mt-14 pt-8 border-t border-[#E0DDD9] dark:border-[#3D3A36] scroll-mt-24"
               aria-labelledby="post-comments-heading"
             >
               <h2

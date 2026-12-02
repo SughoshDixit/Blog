@@ -646,9 +646,6 @@ function BlogInner({ data, content, headings, readTime, allBlogs, postId }) {
         <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-gray-900 dark:text-white mb-4 leading-tight" style={{fontFamily: 'Charter, Georgia, serif'}}>
           {data.Title}
         </h1>
-
-        <div className="flex flex-wrap items-center gap-2 mb-4">
-        </div>
         
         <div className="flex flex-wrap gap-2 mb-8">
           {(data?.Tags || "").split(" ").filter(Boolean).map((tag) => (
@@ -724,8 +721,10 @@ function BlogInner({ data, content, headings, readTime, allBlogs, postId }) {
         </div>
       )}
 
-      {/* TL;DR */}
-      <Tldr title={data.Title} abstract={data.Abstract} headings={headings} />
+      {/* TL;DR — skip auto summary if the essay already opens with its own TL;DR heading */}
+      {!(headings || []).some((h) => /^tl\s*[;:]?\s*dr$/i.test((h?.text || "").trim())) && (
+        <Tldr title={data.Title} abstract={data.Abstract} headings={headings} />
+      )}
 
       {/* Mobile TOC — visible on small screens only */}
       {headings && headings.length > 0 && (
@@ -747,13 +746,13 @@ function BlogInner({ data, content, headings, readTime, allBlogs, postId }) {
         {/* TOC Sidebar - Hidden on mobile, visible on desktop */}
         <div className="hidden lg:flex lg:flex-col w-64 flex-shrink-0 gap-6">
           <Toc headings={headings} />
-          {/* Sticky sidebar ad — sits in the natural empty space beside TOC */}
+          <ReadingStreak />
+          <RecentlyViewed maxPosts={3} />
+          {/* Sticky sidebar ad placed last so it never overlaps lower cards */}
           <AdUnit
             slot={process.env.NEXT_PUBLIC_ADSENSE_SLOT_SIDEBAR || ''}
             format="sticky-sidebar"
           />
-          <ReadingStreak />
-          <RecentlyViewed maxPosts={3} />
         </div>
       </div>
 
