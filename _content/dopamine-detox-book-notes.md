@@ -15,7 +15,7 @@ unlisted: false
 ### TL;DR
 
 - **The Spark**: I stumbled upon this bright yellow paperback while wandering through **Sapna Book House** in Bengaluru and finished it cover-to-cover in **24 hours** (a personal record!).
-- **The Core Idea**: Cheap, instant stimulation hijacks your baseline focus—making hard, meaningful work feel painful and keeping goals (like that 10-year "work in progress" six-pack) stuck on paper.
+- **The Core Idea**: Cheap, instant stimulants—from endless Shorts/Reels to tea, coffee, and other spike-and-crash drinks—give a short burst of alertness followed by a lethargic slump, making hard, meaningful work feel painful and keeping goals (like that 10-year "work in progress" six-pack) stuck on paper.
 - **What Works**: It balances theory (*Gyaan*) with **three actionable detox formats** and space at the end of each chapter to write down your own customized steps.
 - **My Honest Pushback**: Beneath the neuroscience framing, it's largely a **masked digital detox**—and it misses a critical distinction by restricting workouts to *just stretching* during a detox instead of separating **cheap dopamine** from **earned physical discipline**.
 
@@ -47,11 +47,11 @@ Most of us don't fail at big goals because we lack intelligence or ambition. We 
 
 Meurisse breaks down a pattern we all recognize:
 
-1. **Constant Micro-Distractions**: Every notification, short-form reel, news alert, and mindless tab switch delivers a quick spike of dopamine.
-2. **Raised Stimulation Baseline**: Once your brain gets used to cheap highs every few minutes, sitting down to debug complex code, read a dense historical book, or push through a tough bodyweight session feels genuinely *boring*—even painful.
-3. **Chronic Avoidance**: As a result, we procrastinate, delegate, or invent "busywork" just to avoid the harder tasks that actually move the needle in our careers and health.
+1. **Constant Micro-Distractions & Quick Stimulants**: Every notification, Instagram Reel, YouTube Short, tab switch—and even our habit of reaching for another cup of tea, coffee, or sugary energy drink whenever energy dips—delivers a fast, artificial spike.
+2. **The Spike-and-Crash Lethargic Loop**: The tricky part about these stimulants (digital or liquid) is what happens *after* the initial buzz. Shorts and Reels fry your attention in 15 minutes; tea, coffee, and stimulating drinks give you a temporary high only to drop you into a heavy **lethargic period** right after the effect wears off.
+3. **Raised Stimulation Baseline & Avoidance**: Once your brain gets used to those instant spikes and crashes, sitting down to debug complex code, read a dense historical book, or push through a tough bodyweight session feels genuinely *boring*—so we procrastinate, invent "busywork," or reach for another reel or cup just to feel stimulated again.
 
-If you've ever opened your laptop to build something important and somehow lost forty minutes checking feeds you didn't even care about, this diagnosis hits close to home.
+If you've ever opened your laptop to build something important, grabbed a strong cup of coffee or started "just checking one Reel," and ended up drained and lethargic an hour later without writing a single line—this diagnosis hits very close to home.
 
 ---
 
@@ -75,8 +75,8 @@ It follows a clean, practical progression:
   <tbody>
     <tr>
       <td><strong>Full 48-Hour Reset</strong></td>
-      <td>Cutting out all high-stimulation digital inputs (phone, internet, social media, junk entertainment) for a full weekend</td>
-      <td>Breaking out of deep burnout or chronic scrolling loops</td>
+      <td>Cutting out all high-stimulation inputs—phone, internet, Shorts/Reels, junk entertainment, as well as stimulants like tea, coffee, and caffeinated drinks—for a full weekend</td>
+      <td>Breaking out of deep burnout, caffeine-crash cycles, or chronic scrolling loops</td>
     </tr>
     <tr>
       <td><strong>24-Hour Mini-Detox</strong></td>
@@ -91,7 +91,7 @@ It follows a clean, practical progression:
   </tbody>
 </table>
 
-Another detail I liked: **each chapter ends with actionable prompts and space to write down your own customized steps**. Instead of passively nodding along and forgetting the book a week later, you're forced to write out *your* triggers, *your* replacement habits, and *your* rules.
+Another detail I liked: **each chapter ends with actionable prompts and space to write down your own customized steps**. Instead of passively nodding along and forgetting the book a week later, you're forced to write out *your* triggers, *your* replacement habits, and *your* rules. Importantly, a real detox isn't limited to just muting screens—you also have to temporarily avoid **external stimulants** like endless Shorts/Reels and even tea, coffee, or other stimulating beverages that trigger a quick high followed by a crash into lethargy. Give your nervous system clean water and quiet so your baseline energy stabilizes on its own.
 
 The ultimate promise is straightforward: regain your ability to concentrate, willingly tackle hard tasks, stay aligned with your long-term goals, and finally make progress on those long-anticipated dreams (yes, including the six-pack 💪).
 
@@ -129,9 +129,10 @@ In my own life—and even in the discipline app I built (**Kuchh Bhii**)—a mor
 If you pick up *Dopamine Detox*—and I still think it's a solid weekend read if you want to level up—here is how I'd adapt its framework for real life:
 
 1. **Protect Your First 60 Minutes**: Before touching LinkedIn, WhatsApp, or email, get your hardest morning anchor done—whether that is prayer/chanting, hydration, or training. Win the morning before the internet votes on your mood.
-2. **Separate Cheap Dopamine from Earned Dopamine**: Cut the infinite scroll, keep the hard workouts. Running or knocking out strict calisthenics sets doesn't break your focus; it builds the *"I control my body, my body doesn't control me"* muscle.
-3. **Take Real Unplugged Breaks**: Often, it's when you step away from work, shut down the tabs, and spend time outdoors or with a physical paperback (bookmark and all) that you come back feeling sharper and ready to build bigger things.
-4. **Replace, Don't Just Remove**: If you remove your phone for 24 hours without planning what replaces it—reading, writing, walking, playing a sport, or talking to family—you'll bounce right back to the screen by Sunday evening.
+2. **Separate Cheap Stimulation from Earned Effort**: Cut the infinite scroll and short-form video feeds, and keep the hard workouts. Running or knocking out strict calisthenics sets doesn't break your focus; it builds the *"I control my body, my body doesn't control me"* muscle.
+3. **Avoid Spike-and-Crash Stimulants (Even Tea & Coffee During Detox)**: Watch out for anything that borrows energy upfront and leaves you in a lethargic slump an hour later—whether it's bingeing Shorts/Reels or leaning on multiple cups of tea, coffee, or other stimulating drinks. During your detox window, drop them cleanly and stick to plain water so you rediscover steady, natural energy instead of riding highs and crashes.
+4. **Take Real Unplugged Breaks**: Often, it's when you step away from work, shut down the tabs, and spend time outdoors or with a physical paperback (bookmark and all) that you come back feeling sharper and ready to build bigger things.
+5. **Replace, Don't Just Remove**: If you remove your phone—or skip your usual tea/coffee break—for 24 hours without planning what replaces it (reading, writing, walking, playing a sport, or talking to family), you'll bounce right back to old habits by Sunday evening.
 
 ---
 
