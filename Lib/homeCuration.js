@@ -70,17 +70,23 @@ export const PLAYLIST_META = {
     blurb: "Key ideas distilled from books worth your time.",
     order: 6,
   },
+  "Movie Review": {
+    kicker: "Cinema & Film",
+    title: "Movies & Film Reviews",
+    blurb: "Unfiltered reactions and personal reflections on films that hit close to home.",
+    order: 7,
+  },
   Experience: {
     kicker: "Career & Craft",
     title: "Work, Career & Craft",
     blurb: "Lessons from building a career in data science and technology.",
-    order: 7,
+    order: 8,
   },
   Personal: {
     kicker: "Personal Essays",
     title: "Personal Essays & Reflections",
     blurb: "Stories, tributes, and reflections from life off the keyboard.",
-    order: 8,
+    order: 9,
   },
 };
 

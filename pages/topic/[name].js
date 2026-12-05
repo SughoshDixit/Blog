@@ -68,6 +68,8 @@ function name({ blogs, topics, topicName }) {
       "Reflections that connect śāstra, dharma, and lived experience in the modern world.",
     "Book":
       "Long-form takeaways from books worth revisiting.",
+    "Movie Review":
+      "Honest cinema notes, emotional reactions, and reflections on films worth watching.",
     "Experience":
       "Field notes from work, growth, and learning by doing.",
   };
