@@ -7,6 +7,12 @@ Tags: Movies MovieReview Eetha ShraddhaKapoor VithabaiNarayangaonkar Lavani Tama
 Topic: Movie Review
 Abstract: "Inspired by legendary Maharashtrian Tamasha and Lavani icon Vithabai Bhau Mang Narayangaonkar, Eetha stars Shraddha Kapoor in an unforgettable tribute to Indian folk art. Here is my honest 9/10 review—covering the art form, her extraordinary real-life dedication, and the ending that cost it one star."
 HeaderImage: "/header images/eetha-movie-review.jpg"
+ContextNote: "Theatrical Review + Real History: Top scorecard & cultural backdrop are spoiler-free; story turns are marked cleanly before the ending section."
+PollQuestion: "How do you feel about biopics changing real-life endings for cinema drama?"
+PollOptions:
+  - "Stay faithful to history — real life shouldn't be rewritten"
+  - "Dramatic liberty works when it serves the message"
+  - "Haven't watched Eetha yet — going for Shraddha Kapoor's Lavani!"
 isPublished: true
 prominentShelf: true
 unlisted: false
@@ -23,6 +29,38 @@ unlisted: false
 - **Standout Performance**: **10/10 for Shraddha Kapoor**—the sheer effort, grace, and grit she poured into bringing *Eetha Bai* alive shows in every frame.
 - **The Art & Inspiration**: A grand showcase of Maharashtra’s *Lavani* and *Tamasha* folk tradition inspired by real-life legend **Vithabai Bhau Mang Narayangaonkar**.
 - **Final Rating**: **9/10** (*-1* for an overly dramatic, historically inaccurate ending—still an absolute must-watch, especially for art lovers and women).
+
+<table>
+  <thead>
+    <tr>
+      <th>Review Dimension</th>
+      <th>Score / Verdict</th>
+      <th>Quick Take</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Lead Performance (Shraddha Kapoor)</strong></td>
+      <td><strong>10 / 10</strong></td>
+      <td>Fierce physical commitment, expressive footwork, and total immersion as <em>Eetha Bai</em></td>
+    </tr>
+    <tr>
+      <td><strong>Lavani &amp; Tamasha Portrayal</strong></td>
+      <td><strong>10 / 10</strong></td>
+      <td>Brings Maharashtra’s traditional folk stage and artist dignity into sharp spotlight</td>
+    </tr>
+    <tr>
+      <td><strong>Story Ending (vs. Real Life)</strong></td>
+      <td><strong>8 / 10</strong></td>
+      <td>Fictionalized tragic ending feels overly heavy compared to Vithabai’s actual life</td>
+    </tr>
+    <tr>
+      <td><strong>Overall Verdict</strong></td>
+      <td><strong>9 / 10 — Must Watch</strong></td>
+      <td>Recommended on the big screen for art lovers, families, and especially women</td>
+    </tr>
+  </tbody>
+</table>
 
 ---
 
@@ -70,6 +108,8 @@ Her troupe went on to receive the **President’s Award** for Tamasha, and in **
 
 ## The Dramatic Turns (And Why I Deducted 1 Point)
 
+> **Spoiler heads-up:** The next few points discuss emotional plot turns and the ending. Jump straight to **Final Verdict** below if you want to watch *Eetha* completely fresh.
+
 To heighten the emotional drama, the screenplay weaves in heavy personal setbacks throughout her journey:
 
 - **Betrayed Twice**: She is first deceived by her lover after having a baby boy; later, drawn by the money she earns, a merchant enters her life pretending to help her, only for greed to lead to a second betrayal.
@@ -87,3 +127,7 @@ If I have to rate *Eetha*, I would give it a solid **9/10** (docking just **-1**
 Between Shraddha Kapoor’s phenomenal dedication and cinema once again shining a bright spotlight on a rich Indian folk art form that deserves national celebration, this film earns every bit of applause.
 
 Alright—if you read all the way here without getting bored, a pat on my back *(haha)*—and **GO WATCH THE MOVIE!**
+
+---
+
+**Over to you:** Have you seen *Eetha* yet—do you agree with a **9/10**, or did that ending hit differently for you? Also, which Indian folk art form (Lavani, Yakshagana, Kathakali, Tamasha) deserves a major cinema spotlight next? Drop your take in the poll or comments below!

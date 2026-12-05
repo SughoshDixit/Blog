@@ -32,6 +32,17 @@ function getPollConfig(data, slug) {
     };
   }
 
+  if (topic.includes("movie")) {
+    return {
+      question: "What pulls you into a theater first for a film like this?",
+      options: [
+        "Real-life story & cultural roots",
+        "Lead actor's dedication & performance",
+        "Music, stage craft & theatrical scale",
+      ],
+    };
+  }
+
   if (topic.includes("data science") || topic.includes("experience")) {
     return {
       question: "How useful was this technical deep-dive for your work?",
