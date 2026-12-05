@@ -9,6 +9,7 @@ import { generateSlug } from "./utils";
  * differences do not matter.
  */
 export const FEATURED_FEED_TITLES = [
+  "Eetha Movie Review: Shraddha Kapoor Shines in a Heartfelt Tribute to Lavani Legend Vithabai",
   "Dopamine Detox by Thibaut Meurisse — Book Notes & Honest Critique",
   "Why Do We Go to the Gym? Rented Discipline vs. Real Stamina",
   "Stop Defending Hindu Rituals with Pseudoscience",
