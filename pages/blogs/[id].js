@@ -1,3 +1,5 @@
+import fs from "fs";
+import path from "path";
 import { getAllBlogPosts, getProminentTopics } from "../../Lib/Data";
 import { generateSlug } from "../../Lib/utils";
 import { isUnlisted } from "../../Lib/postVisibility";
@@ -81,6 +83,12 @@ export const getStaticProps = async (context) => {
       readTime: blog.readTime,
     }));
 
+  const safePostId = String(data?.Id || "").replace(/[^A-Za-z0-9_-]/g, "");
+  const localOgRel = safePostId ? `/og/posts/post-${safePostId}.jpg` : "";
+  const hasOptimizedOg =
+    Boolean(localOgRel) &&
+    fs.existsSync(path.join(process.cwd(), "public", localOgRel.slice(1)));
+
   return {
     props: {
       data: data,
@@ -91,21 +99,25 @@ export const getStaticProps = async (context) => {
       readTime: readTime,
       allBlogs: allBlogsForRelated,
       currentPost: { data },
+      optimizedOgPath: hasOptimizedOg ? localOgRel : "",
     },
   };
 };
 
-function BlogPost({ data, content, id, headings, topics, readTime, allBlogs, currentPost }) {
-  // Build a fully-qualified OG image URL served from the live domain.
-  // - Local paths like /BL-8/foo.jpg  → https://sughoshdixit.com/BL-8/foo.jpg
-  // - External URLs (miro.medium.com) → used as-is
-  // - Missing HeaderImage             → fall back to site-wide OG image
-  // Build a fully-qualified OG image URL served from the live domain.
-  const ogImage = data.HeaderImage
+function BlogPost({ data, content, id, headings, topics, readTime, allBlogs, currentPost, optimizedOgPath }) {
+  // Prefer dedicated <300KB 1200x630 JPEG for WhatsApp/LinkedIn/iMessage link previews;
+  // fall back to HeaderImage or dynamic /api/og when absent.
+  const ogImage = optimizedOgPath
+    ? `${SITE_URL}${optimizedOgPath}`
+    : data.HeaderImage
     ? data.HeaderImage.startsWith("http")
       ? data.HeaderImage
       : encodeURI(`${SITE_URL}${data.HeaderImage}`)
     : `${SITE_URL}/api/og?title=${encodeURIComponent(data.Title)}&topic=${encodeURIComponent(data.Topic || "Blog")}`;
+  const ogImageType =
+    ogImage.toLowerCase().endsWith(".png") || ogImage.includes("/api/og")
+      ? "image/png"
+      : "image/jpeg";
 
   // Unlisted posts are reachable only by their direct URL. Keep them out of
   // search engines (and out of AdSense's site-quality assessment) — but leave
@@ -132,9 +144,13 @@ function BlogPost({ data, content, id, headings, topics, readTime, allBlogs, cur
         <meta property="og:title" content={data.Title} />
         <meta property="og:description" content={data.Abstract} />
         <meta property="og:image" content={ogImage} />
+        <meta property="og:image:secure_url" content={ogImage} />
+        <meta property="og:image:type" content={ogImageType} />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content={data.Title} />
         <meta property="og:site_name" content="Sughosh Dixit" />
+        <link rel="image_src" href={ogImage} />
 
         <meta property="twitter:card" content="summary_large_image" />
         <meta property="twitter:url" content={`${SITE_URL}/blogs/${id}`} />
