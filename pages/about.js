@@ -112,7 +112,7 @@ function About({ topics }) {
 
           <div className="flex flex-wrap justify-center gap-6 mb-10">
             {[
-              { label: "30+ DS Articles", color: "text-[#F5E4D3]" },
+              { label: "Long-Form Essays", color: "text-[#F5E4D3]" },
               { label: "6+ Yrs @ Oracle", color: "text-[#F5E4D3]" },
               { label: "BITS Pilani", color: "text-[#F5E4D3]" },
             ].map(({ label, color }) => (
@@ -205,10 +205,10 @@ function About({ topics }) {
                   From <strong>Boolean logic</strong> to <strong>fuzzy membership functions</strong>, I explore the mathematical foundations that power modern AI, robust methods, and real-world data science applications.
                 </p>
                 <a
-                  href="/archive"
+                  href="/blogs/five-years-at-oracle-from-cloud-analyst-to-data-scientist"
                   className="pro-ghost inline-flex items-center gap-2 text-[#C74634] font-semibold hover:gap-3 transition-all"
                 >
-                  Browse Data Science Essays
+                  Read 5 Years at Oracle
                   <FiArrowRight className="w-4 h-4" />
                 </a>
               </div>

@@ -34,7 +34,7 @@ const CHANNELS = [
     listParam: "",
     primaryCta: { label: "Watch playlist", href: DS_PLAYLIST_URL, external: true },
     footerLinks: [
-      { label: "All Data Science posts", href: "/topic/Data%20Science" },
+      { label: "Explore Data Science & AI Projects", href: "/projects" },
     ],
   },
   {

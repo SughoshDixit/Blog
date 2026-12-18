@@ -56,6 +56,7 @@ export default function ContactPage({ topics }) {
       <Head>
         <title>{title}</title>
         <meta name="description" content={description} />
+        <meta name="robots" content="noindex, follow" />
         <link rel="canonical" href={`${SITE_URL}/contact`} />
         <meta property="og:type" content="website" />
         <meta property="og:url" content={`${SITE_URL}/contact`} />

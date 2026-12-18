@@ -65,6 +65,7 @@ export default function FootballPage({ topics, footballPosts }) {
         <title>{PAGE_TITLE}</title>
         <meta name="title" content={PAGE_TITLE} />
         <meta name="description" content={PAGE_DESCRIPTION} />
+        <meta name="robots" content="noindex, follow" />
         <link rel="canonical" href={`${SITE_URL}/football`} />
 
         <meta property="og:type" content="website" />

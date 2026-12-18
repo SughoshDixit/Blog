@@ -4,14 +4,7 @@ import Footer from "../Components/Footer";
 import { getAllBlogPosts, getProminentTopics } from "../Lib/Data";
 import { generateSlug, sortByDateDesc } from "../Lib/utils";
 import { isProminentShelf, isUnlisted } from "../Lib/postVisibility";
-import {
-  SITE_URL,
-  siteOgImageUrl,
-  SITE_OG_IMAGE_WIDTH,
-  SITE_OG_IMAGE_HEIGHT,
-  SITE_OG_IMAGE_ALT,
-} from "../Lib/siteConfig";
-import AdUnit from "../Components/AdUnit";
+import { SITE_URL, siteOgImageUrl, SITE_OG_IMAGE_WIDTH, SITE_OG_IMAGE_HEIGHT, SITE_OG_IMAGE_ALT } from "../Lib/siteConfig";
 
 export const getStaticProps = () => {
   const allBlogs = getAllBlogPosts();
@@ -124,13 +117,6 @@ export default function ArchivePage({ posts, topics }) {
               </ul>
             )}
           </div>
-
-          {/* Multiplex ad at foot of archive — looks like related content, not a banner */}
-          <AdUnit
-            slot={process.env.NEXT_PUBLIC_ADSENSE_SLOT_MULTIPLEX || ''}
-            format="multiplex"
-            style={{ marginTop: '40px' }}
-          />
         </main>
 
         <Footer />

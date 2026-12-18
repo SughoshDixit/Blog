@@ -230,6 +230,7 @@ export default function KeyPage({ topics }) {
       <Head>
         <title>Key Terms & Glossary | Sughosh's Chronicles</title>
         <meta name="description" content="Comprehensive glossary of abbreviations and technical terms used in data science and statistics articles." />
+        <meta name="robots" content="noindex, follow" />
         <link rel="canonical" href={`${SITE_URL}/key`} />
         <meta property="og:type" content="website" />
         <meta property="og:url" content={`${SITE_URL}/key`} />

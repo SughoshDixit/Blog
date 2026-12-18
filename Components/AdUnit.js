@@ -88,8 +88,11 @@ export default function AdUnit({
     return <DevPlaceholder slot={slot} format={format} style={style} className={className} />;
   }
 
-  // In production, don't render anything if publisher ID is missing
-  if (!publisherId || !slot) return null;
+  // Manual ad slots stay hidden until the site passes AdSense approval and
+  // NEXT_PUBLIC_ADSENSE_MANUAL_UNITS=true is explicitly enabled, avoiding empty
+  // "Advertisement" placeholders on unapproved pages.
+  const manualUnitsEnabled = process.env.NEXT_PUBLIC_ADSENSE_MANUAL_UNITS === 'true';
+  if (!publisherId || !slot || !manualUnitsEnabled) return null;
 
   if (format === 'sticky-sidebar') {
     return <StickyAd slot={slot} publisherId={publisherId} style={style} className={className} />;

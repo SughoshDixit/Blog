@@ -13,7 +13,7 @@ const READING_QUEUE = [
   {
     title: "Dopamine Detox",
     theme: "Focus, Attention & Deliberate Work",
-    status: "Notes in Draft",
+    status: "Published",
     why: "Resetting overstimulation so hard analytical work, long reading, and slow compounding feel rewarding again.",
     keywords: ["dopamine detox"],
   },
@@ -126,8 +126,11 @@ export default function Bookshelf({ bookPosts = [], queueItems = [], topics = []
               >
                 Bookshelf
               </h1>
-              <p className="text-lg text-[#6E6B68] dark:text-[#B8B4B0] leading-relaxed max-w-2xl mb-6">
+              <p className="text-lg text-[#6E6B68] dark:text-[#B8B4B0] leading-relaxed max-w-2xl mb-4">
                 {description}
+              </p>
+              <p className="text-base text-[#5e5645] dark:text-[#B8B4B0] leading-relaxed max-w-2xl mb-6">
+                Every entry here goes beyond a quick star rating: I break down the core mental models, challenge weak assumptions against real-world evidence, and pull out practical principles worth applying in work and life.
               </p>
               <div className="flex flex-wrap items-center gap-3 text-xs">
                 <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white dark:bg-[#2C2A27] border border-[#E0DDD9] dark:border-[#3D3A36] text-[#161513] dark:text-[#F5F4F2] font-medium">

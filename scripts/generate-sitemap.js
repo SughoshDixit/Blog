@@ -73,29 +73,22 @@ function main() {
   sitemapPosts.sort(sortByDate);
   prominentPosts.sort(sortByDate);
 
-  // 1. Generate public/sitemap.xml
+  // 1. Generate public/sitemap.xml (exclude noindex utility/tag/stub routes so Googlebot & AdSense evaluate substantive content)
   const staticPages = [
     { loc: "/", priority: "1.0" },
     { loc: "/start-here", priority: "0.9" },
     { loc: "/about", priority: "0.9" },
-    { loc: "/contact", priority: "0.8" },
-    { loc: "/consulting", priority: "0.8" },
     { loc: "/projects", priority: "0.8" },
-    { loc: "/football", priority: "0.8" },
-    { loc: "/learning-path", priority: "0.8" },
-    { loc: "/garden", priority: "0.7" },
     { loc: "/bookshelf", priority: "0.7" },
-    { loc: "/key", priority: "0.5" },
     { loc: "/privacy-policy", priority: "0.5" },
     { loc: "/terms-of-service", priority: "0.5" },
-    ...[...topics].map((t) => ({ loc: `/topic/${encodeURIComponent(t)}`, priority: "0.6" })),
   ];
 
   const postEntries = sitemapPosts.map(({ data }) => {
-    const slug = generateSlug(data.Title);
+    const slug = encodeURI(generateSlug(data.Title));
     const dateRaw = Date.parse(data.Date);
     const lastmod = !Number.isNaN(dateRaw) ? new Date(dateRaw).toISOString().split("T")[0] : undefined;
-    return { loc: `/blogs/${slug}`, lastmod, priority: "0.7" };
+    return { loc: `/blogs/${slug}`, lastmod, priority: "0.8" };
   });
 
   const urls = [...staticPages, ...postEntries]
@@ -111,7 +104,7 @@ function main() {
   // 2. Generate public/rss.xml
   const rssItems = prominentPosts
     .map(({ data }) => {
-      const slug = generateSlug(data.Title);
+      const slug = encodeURI(generateSlug(data.Title));
       const url = `${SITE_URL}/blogs/${slug}`;
       const pubDate = !Number.isNaN(Date.parse(data.Date))
         ? new Date(data.Date).toUTCString()

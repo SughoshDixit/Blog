@@ -273,11 +273,11 @@ function Projects({ topics, repositories, portfolioSyncError, activityStats }) {
   );
   
   const topicCloud = rawTopics.length > 0 
-    ? rawTopics.slice(0, 24).map(topic => ({ 
+    ? rawTopics.slice(0, 24).map((topic, idx) => ({ 
         label: topic,
         weight: topic.length > 10 ? "md" : "sm",
-        tone: ["ember", "teal", "violet", "amber"][Math.floor(Math.random() * 4)],
-        tilt: ["left", "right", "flat"][Math.floor(Math.random() * 3)]
+        tone: ["ember", "teal", "violet", "amber"][idx % 4],
+        tilt: ["left", "right", "flat"][idx % 3]
       }))
     : CORE_EXPERTISE;
   const activityWindow =

@@ -18,6 +18,13 @@ export default function handler(req, res) {
       return res.status(200).send(xml);
     }
 
+    // With outputFileTracing: false on Vercel, static files are served at /rss.xml by CDN
+    const contentDir = path.join(process.cwd(), "_content");
+    if (!fs.existsSync(contentDir)) {
+      res.setHeader("Cache-Control", "public, s-maxage=3600, stale-while-revalidate=86400");
+      return res.redirect(308, "/rss.xml");
+    }
+
     const allBlogs = getAllBlogPosts();
     const publishedBlogs = allBlogs
       .filter((blog) => blog.data.isPublished && isProminentShelf(blog))

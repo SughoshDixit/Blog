@@ -20,7 +20,7 @@ const notes = [
     title: "Antimatter (IOP) — Why does reality prefer matter?",
     category: "Physics / Curiosity Stack",
     content:
-      "Half-baked idea: if antimatter is the mirror twin, maybe the universe has a cosmic bias setting hidden in plain sight. I want to read this and see whether my intuition is deep or just expensive sci-fi fan fiction in a blazer.",
+      "Baryon asymmetry remains one of the clearest reminders that physical symmetries we take for granted often break at fundamental scales. Reading through this IOP primer helps sharpen intuition on how small asymmetries cascade into macro-level structure—a recurring theme in complex systems too.",
     tags: ["Antimatter", "Cosmology", "Fundamental Physics"],
     paperUrl: "https://www.iop.org/sites/default/files/2019-06/Antimatter%202013_0.pdf",
     visual: "antimatter",
@@ -31,7 +31,7 @@ const notes = [
     title: "A&A 2018 Paper — Star formation, but with receipts",
     category: "Astrophysics / Data Curiosity",
     content:
-      "Half-baked idea: every stellar nursery is basically a chaotic startup incubator with gravity as the VC. I want to decode how they model this and see if some of those inference tricks can inspire better uncertainty thinking in ML pipelines.",
+      "Translating sparse observational astrophysics data into structured generative hypotheses requires extreme discipline around uncertainty bounds. Studying how astrophysicists separate genuine physical signal from observational noise carries surprisingly direct lessons for applied statistical modeling.",
     tags: ["Astrophysics", "A&A", "Modeling"],
     paperUrl: "https://www.aanda.org/articles/aa/pdf/2018/12/aa32898-18.pdf",
     visual: "stellar",
@@ -42,7 +42,7 @@ const notes = [
     title: "IAEA SEP_03 — Serious science with reactor-grade consequences",
     category: "Nuclear Science / Applied Systems",
     content:
-      "Half-baked idea: nuclear literature reads like systems engineering with no room for vibes, and that is exactly why I like it. I want to mine this paper for how experts reason when the error budget is basically 'do not explode'.",
+      "Safety-critical engineering literature leaves zero room for vague assumptions or silent failures. Exploring IAEA documentation is a grounded study in how fault tolerance, risk quantification, and defense-in-depth are formalized when system errors are non-negotiable.",
     tags: ["IAEA", "Nuclear", "Safety Systems"],
     paperUrl: "https://www-pub.iaea.org/mtcd/publications/pdf/csp_008c/pdf/sep_03.pdf",
     visual: "reactor",
@@ -53,7 +53,7 @@ const notes = [
     title: "IEEE 9783210 — Engineering signal from chaos",
     category: "IEEE / Applied Intelligence",
     content:
-      "Half-baked idea: this looks like one of those papers where the abstract feels innocent, but equation 7 quietly changes your worldview. I want to unpack the core method and see where it can plug directly into my production ML workflows.",
+      "Extracting stable predictive structure from noisy high-dimensional measurements sits at the heart of production machine learning. Notes from unpacking the core mathematical formulation here and stress-testing where robust estimation outperforms fragile baselines.",
     tags: ["IEEE", "Algorithms", "Applied AI"],
     paperUrl: "https://ieeexplore.ieee.org/stamp/stamp.jsp?arnumber=9783210",
     visual: "ieee",
@@ -106,8 +106,9 @@ function DigitalGarden({ topics }) {
         <title>Digital Garden — Sughosh Dixit</title>
         <meta
           name="description"
-          content="A collection of rough notes, Today-I-Learned (TIL) snippets, and continuous learning logs."
+          content="Annotated paper reflections, technical curiosities, and cross-disciplinary research notes by Sughosh Dixit."
         />
+        <meta name="robots" content="noindex, follow" />
         <link rel="canonical" href={`${SITE_URL}/garden`} />
         <meta property="og:type" content="website" />
         <meta property="og:url" content={`${SITE_URL}/garden`} />
@@ -135,7 +136,7 @@ function DigitalGarden({ topics }) {
               Learning in Public.
             </h1>
             <p className="text-lg text-[#6E6B68] dark:text-[#B8B4B0] leading-relaxed">
-              Not everything needs to be a polished, 3,000-word essay. This is my digital garden—a place for raw notes, code snippets, paper summaries, and half-baked ideas. It grows over time.
+              Research papers, mathematical concepts, and cross-domain engineering questions outside my regular long-form essays—curated here as evolving reading notes.
             </p>
           </div>
 

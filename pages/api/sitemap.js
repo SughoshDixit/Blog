@@ -19,32 +19,23 @@ export default function handler(req, res) {
   } catch (err) {
     console.warn("Sitemap fallback without _content:", err?.message);
   }
-  const topicPages = topics.map((t) => ({ loc: `/topic/${encodeURIComponent(t)}`, priority: "0.6" }));
-
   const staticPages = [
     { loc: "/", priority: "1.0" },
     { loc: "/start-here", priority: "0.9" },
     { loc: "/about", priority: "0.9" },
-    { loc: "/contact", priority: "0.8" },
-    { loc: "/consulting", priority: "0.8" },
     { loc: "/projects", priority: "0.8" },
-    { loc: "/football", priority: "0.8" },
-    { loc: "/learning-path", priority: "0.8" },
-    { loc: "/garden", priority: "0.7" },
     { loc: "/bookshelf", priority: "0.7" },
-    { loc: "/key", priority: "0.5" },
     { loc: "/privacy-policy", priority: "0.5" },
     { loc: "/terms-of-service", priority: "0.5" },
-    ...topicPages,
   ];
 
   const postEntries = posts.map((p) => {
-    const slug = generateSlug(p.data.Title);
+    const slug = encodeURI(generateSlug(p.data.Title));
     const dateRaw = Date.parse(p.data.Date);
     const lastmod = !Number.isNaN(dateRaw)
       ? new Date(dateRaw).toISOString().split("T")[0]
       : undefined;
-    return { loc: `/blogs/${slug}`, lastmod, priority: "0.7" };
+    return { loc: `/blogs/${slug}`, lastmod, priority: "0.8" };
   });
 
   const urls = [...staticPages, ...postEntries]

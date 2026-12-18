@@ -16,7 +16,7 @@ const GOAL_TRACKS = [
     picks: [
       { title: "Five Years at Oracle: From Cloud Analyst to Data Scientist", why: "Career compounding, skill bets, and technical evolution." },
     ],
-    cta: { label: "Browse Data Science essays", href: "/topic/Data%20Science" },
+    cta: { label: "Explore Data Science & AI Projects", href: "/projects" },
   },
   {
     section: "I want history, civilization, and national thought",
@@ -44,7 +44,7 @@ const GOAL_TRACKS = [
     outcome: "You get key ideas quickly with practical takeaways.",
     picks: [
       { title: "India in a Shifting Global Order — Book Notes", why: "A distilled strategic read on geopolitics and policy." },
-      { title: "Titan: A Made-in-India Brand Story", why: "A strategic case analysis of brand building and Indian enterprise." },
+      { title: "Titan's Horological Revolution: Business Strategy Lessons from Xerxes Desai & JRD Tata", why: "A strategic case analysis of brand building and Indian enterprise." },
     ],
     cta: { label: "Browse Book topic", href: "/topic/Book" },
   },
@@ -99,9 +99,12 @@ export default function StartHere({ blogMap, topics }) {
               <h1 className="text-4xl md:text-5xl font-bold text-[#161513] dark:text-[#F5F4F2] mb-6" style={CHARTER}>
                 Start Here
               </h1>
-              <p className="text-lg text-[#6E6B68] dark:text-[#B8B4B0] leading-relaxed max-w-2xl">
+              <p className="text-lg text-[#6E6B68] dark:text-[#B8B4B0] leading-relaxed max-w-2xl mb-5">
                 Choose your goal, then follow a guided path through the best existing writing.
                 Each track is organized for outcome first: learn, reflect, apply, and continue.
+              </p>
+              <p className="text-base text-[#5e5645] dark:text-[#B8B4B0] leading-relaxed max-w-2xl">
+                I write long-form essays across five recurring threads: enterprise data science and systems engineering, Bharatiya civilizational history, classical philosophical commentary, geopolitics and book strategy, and the intersection of sport and everyday discipline. Instead of scrolling chronologically through every post, use the reading tracks below to start with the foundational pieces in the subject you care about most.
               </p>
             </header>
 

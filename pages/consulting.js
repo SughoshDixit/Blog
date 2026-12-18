@@ -44,6 +44,7 @@ function Consulting({ topics }) {
           name="description"
           content="Hire Sughosh Dixit for Machine Learning, Generative AI, and Data Architecture consulting."
         />
+        <meta name="robots" content="noindex, follow" />
         <link rel="canonical" href={`${SITE_URL}/consulting`} />
         <meta property="og:type" content="website" />
         <meta property="og:url" content={`${SITE_URL}/consulting`} />
@@ -137,12 +138,12 @@ function Consulting({ topics }) {
               </p>
               <div className="grid grid-cols-2 gap-6">
                 <div className="p-4 rounded-xl border border-[#E0DDD9] dark:border-[#3D3A36] bg-white dark:bg-[#2C2A27]">
-                  <div className="text-2xl font-bold text-[#C74634] mb-1">99.2%</div>
-                  <div className="text-sm text-[#6E6B68] dark:text-[#B8B4B0]">Data Pipeline Reliability</div>
+                  <div className="text-2xl font-bold text-[#C74634] mb-1">6+ Yrs</div>
+                  <div className="text-sm text-[#6E6B68] dark:text-[#B8B4B0]">Production Enterprise Data &amp; ML Experience</div>
                 </div>
                 <div className="p-4 rounded-xl border border-[#E0DDD9] dark:border-[#3D3A36] bg-white dark:bg-[#2C2A27]">
-                  <div className="text-2xl font-bold text-[#C74634] mb-1">4.5x</div>
-                  <div className="text-sm text-[#6E6B68] dark:text-[#B8B4B0]">Decision Speed Increase</div>
+                  <div className="text-2xl font-bold text-[#C74634] mb-1">BITS Pilani</div>
+                  <div className="text-sm text-[#6E6B68] dark:text-[#B8B4B0]">M.Tech Data Science &amp; Engineering</div>
                 </div>
               </div>
             </div>
@@ -164,18 +165,18 @@ function Consulting({ topics }) {
             <div className="grid md:grid-cols-2 gap-12">
               {[
                 {
-                  client: "FinTech Scaleup",
-                  title: "Real-time Fraud Detection Pipeline",
-                  challenge: "High false-positive rates in credit card transactions were impacting user experience.",
-                  result: "Implemented a custom LightGBM model integrated with Kafka, reducing false positives by 34% while maintaining sub-50ms latency.",
-                  tags: ["MLOps", "Streaming", "Finance"]
+                  client: "Enterprise Financial Crime & AML",
+                  title: "Production ML Systems (ML4AML @ Oracle)",
+                  challenge: "High alert volumes in financial crime compliance demand models that remain explainable, auditable, and reliable across noisy real-world transactions.",
+                  result: "Architected and scaled machine learning workflows within Oracle FCCM combining robust statistical thresholding, interpretable feature engineering, and production monitoring.",
+                  tags: ["ML4AML", "Oracle FCCM", "Applied Statistics"]
                 },
                 {
-                  client: "Sports Analytics Firm",
-                  title: "Automated Player Scouting Model",
-                  challenge: "Manual scouting of lower-tier leagues was labor-intensive and error-prone.",
-                  result: "Built a computer-vision powered pipeline to extract tracking data from video feeds, feeding a Bayesian ranking model to identify 'undervalued' talent.",
-                  tags: ["Computer Vision", "Statistics", "Sports"]
+                  client: "Published Applied Research (IRJET)",
+                  title: "OpenCV 2D-to-3D STL Reconstruction Pipeline",
+                  challenge: "Translating multi-view orthographic engineering drawings directly into printable 3D CAD meshes without manual remodeling overhead.",
+                  result: "Designed an end-to-end computer-vision and geometry reconstruction workflow published in IRJET using OpenCV feature extraction and mesh generation.",
+                  tags: ["Computer Vision", "OpenCV", "3D Modeling"]
                 }
               ].map((study, idx) => (
                 <div key={idx} className="group p-10 rounded-3xl bg-[#2C2A27] border border-[#3D3A36] hover:border-[#C74634]/50 transition-colors">

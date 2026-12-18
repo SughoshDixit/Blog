@@ -52,9 +52,7 @@ function name({ blogs, topics, topicName }) {
     (blog) => blog?.data?.isPublished && !isUnlisted(blog)
   );
 
-  const publishedBlogs = allPublished
-    .filter((blog) => blog.data?.prominentShelf !== false)
-    .sort(sortByDateDesc);
+  const publishedBlogs = allPublished.sort(sortByDateDesc);
 
 
 
@@ -81,8 +79,10 @@ function name({ blogs, topics, topicName }) {
       <Head>
         <title>{topicName} Articles — Sughosh Dixit</title>
         <meta name="description" content={currentDesc} />
+        <meta name="robots" content="noindex, follow" />
+        <link rel="canonical" href={`${SITE_URL}/topic/${encodeURIComponent(topicName)}`} />
         <meta property="og:type" content="website" />
-        <meta property="og:url" content={`${SITE_URL}/topic/${generateSlug(topicName)}`} />
+        <meta property="og:url" content={`${SITE_URL}/topic/${encodeURIComponent(topicName)}`} />
         <meta property="og:title" content={`${topicName} Articles — Sughosh Dixit`} />
         <meta property="og:description" content={currentDesc} />
         <meta property="og:image" content={siteOgImageUrl()} />

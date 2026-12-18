@@ -230,12 +230,12 @@ export default function Home({ blogs, topics }) {
   const valueTracks = useMemo(() => {
     const tracks = [
       {
-        id: "ai-data",
-        label: "Data Science & AI",
-        intent: "Learn practical modeling, reasoning, and implementation.",
-        href: "/topic/Data Science",
-        cta: "Explore Data Science",
-        picks: getRecentByTopic("Data Science", 2),
+        id: "career-systems",
+        label: "Data Science, Oracle & Systems",
+        intent: "Reflections on building a data science career, ML products, and systems.",
+        href: "/topic/Experience",
+        cta: "Explore career notes",
+        picks: getRecentByKeywords(["oracle", "data scientist", "titan"], 2),
       },
       {
         id: "history-national-thought",
@@ -335,7 +335,7 @@ export default function Home({ blogs, topics }) {
             }),
           }}
         />
-        {/* WebSite schema — enables sitelinks search box */}
+        {/* Canonical WebSite schema */}
         <script
           id="ld-json-website"
           type="application/ld+json"
@@ -345,14 +345,6 @@ export default function Home({ blogs, topics }) {
               "@type": "WebSite",
               name: SITE_NAME,
               url: SITE_URL,
-              potentialAction: {
-                "@type": "SearchAction",
-                target: {
-                  "@type": "EntryPoint",
-                  urlTemplate: `${SITE_URL}/topic/{search_term_string}`,
-                },
-                "query-input": "required name=search_term_string",
-              },
             }),
           }}
         />
@@ -548,7 +540,7 @@ export default function Home({ blogs, topics }) {
                     <div className="flex flex-wrap gap-3">
                       <a href="/start-here" className="pro-cta inline-flex items-center px-4 py-2 rounded-full bg-[#C74634] text-white text-sm font-medium hover:bg-[#A73A2C] transition-colors">Start Here</a>
                       <a href="/bookshelf" className="pro-chip inline-flex items-center px-4 py-2 rounded-full border border-[#E0DDD9] dark:border-[#3D3A36] text-sm font-medium text-[#4f4636] dark:text-[#F5F4F2]">Bookshelf</a>
-                      <a href="/learning-path" className="pro-chip inline-flex items-center px-4 py-2 rounded-full border border-[#E0DDD9] dark:border-[#3D3A36] text-sm font-medium text-[#4f4636] dark:text-[#F5F4F2]">30-Day Challenge</a>
+                      <a href="/projects" className="pro-chip inline-flex items-center px-4 py-2 rounded-full border border-[#E0DDD9] dark:border-[#3D3A36] text-sm font-medium text-[#4f4636] dark:text-[#F5F4F2]">Portfolio &amp; Projects</a>
                     </div>
                   </div>
                 ) : featuredFeedPosts.map((blog) => (

@@ -24,7 +24,7 @@ const READING_PATHS = [
   },
   {
     title: "Dharma & Vedic Studies",
-    description: "Word-by-word stotra exegesis, scriptural commentary, and deep dives into Sri Madhvacharya's philosophy.",
+    description: "Scriptural perspective, rational reflection on dharmic practice, and philosophical essays.",
     topic: "Vedic Studies",
     color: "from-redwood-500 to-orange-600",
   },
@@ -48,6 +48,7 @@ export default function LearningPath({ topics }) {
       <Head>
         <title>Curated Reading Paths | Sughosh Dixit</title>
         <meta name="description" content="Explore curated reading paths across civilization, Vedic studies, personal essays, and books by Sughosh Dixit." />
+        <meta name="robots" content="noindex, follow" />
         <link rel="canonical" href={`${SITE_URL}/learning-path`} />
       </Head>
 

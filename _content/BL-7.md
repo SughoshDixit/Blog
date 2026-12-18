@@ -6,7 +6,7 @@ Date: "2026-03-25"
 Tags: Movies MovieReview Dhurandhar2 Bollywood RanveerSingh Patriotism Martyrs Cinema MustWatch Madhavan ArjunRampal RakeshBedi
 Topic: Movie Review
 Abstract: "I took a half day off work just to watch Dhurandhar 2 on the morning show. Couldn't wait. And MAN — it hit me. As someone from a family that has a martyr, this movie hit different. Here's what it felt like in the hall — not a breakdown of who stitched what, just me, the screen, and the tears."
-HeaderImage: ""
+HeaderImage: "/BL-7/wp16062971.jpg"
 isPublished: true
 unlisted: false
 prominentShelf: true
@@ -60,7 +60,7 @@ I won't spoil where and how these land in the film. What I can tell you is how i
 
 This dialogue didn't stay on the screen. It walked out with us. Outside the theatre I heard people repeating it — three words, like a chant. That's not marketing doing that. That's the film making you *feel* something you can't quite name, and then giving you words for it.
 
-![Honsla. Eendhan. Badla. — three words that shook the nation 🔥](/BL-7/OIP%20(1).webp)
+![Honsla. Eendhan. Badla. — three words that shook the nation 🔥](/BL-7/OIP-1.webp)
 
 ---
 

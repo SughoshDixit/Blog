@@ -107,10 +107,10 @@ function DataScienceYouTubeShelf() {
             Explore all articles &rarr;
           </a>
           <a
-            href="/topic/Data Science"
+            href="/projects"
             className="inline-flex items-center gap-2 text-sm font-semibold text-[#6E6B68] dark:text-[#B8B4B0] hover:text-[#C74634] dark:hover:text-[#E8572A] hover:underline transition-colors"
           >
-            All Data Science posts &rarr;
+            Explore Data Science &amp; AI Projects &rarr;
           </a>
         </div>
       </div>
